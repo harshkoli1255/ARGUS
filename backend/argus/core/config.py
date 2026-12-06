@@ -50,6 +50,14 @@ class Settings(BaseSettings):
     context_provider: str = Field(default="local", alias="ARGUS_CONTEXT_PROVIDER")
     mcp_transport: str = Field(default="stdio", alias="ARGUS_MCP_TRANSPORT")
 
+    demo_access_token: str | None = Field(default=None, alias="ARGUS_DEMO_ACCESS_TOKEN")
+    mutation_rate_limit_per_minute: int = Field(
+        default=30, alias="ARGUS_MUTATION_RATE_LIMIT_PER_MINUTE"
+    )
+    gemini_rate_limit_per_minute: int = Field(
+        default=12, alias="ARGUS_GEMINI_RATE_LIMIT_PER_MINUTE"
+    )
+
     @property
     def cors_origin_list(self) -> list[str]:
         """Return parsed CORS origins."""

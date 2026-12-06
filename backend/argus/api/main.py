@@ -1,10 +1,14 @@
 """FastAPI application factory and lifecycle management."""
 
+import hmac
+import time
+from collections import defaultdict, deque
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from argus import __version__
 from argus.api.routes import router
@@ -81,6 +85,59 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
         lifespan=lifespan,
     )
+
+    mutation_hits: dict[str, deque[float]] = defaultdict(deque)
+    gemini_hits: dict[str, deque[float]] = defaultdict(deque)
+
+    @app.middleware("http")
+    async def public_demo_protection(request: Request, call_next):
+        """Enforce optional demo token and per-IP rate limits on mutation endpoints."""
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path.startswith("/api/"):
+            if cfg.demo_access_token and cfg.demo_access_token.strip():
+                provided = request.headers.get("X-ARGUS-Demo-Token", "")
+                if not hmac.compare_digest(provided, cfg.demo_access_token.strip()):
+                    return JSONResponse(
+                        status_code=401,
+                        content={"detail": "Missing or invalid X-ARGUS-Demo-Token."},
+                    )
+
+            forwarded_for = request.headers.get("x-forwarded-for", "")
+            client_ip = (
+                forwarded_for.split(",")[0].strip()
+                if forwarded_for
+                else (request.client.host if request.client else "unknown")
+            )
+            now = time.monotonic()
+            window = 60.0
+
+            bucket = mutation_hits[client_ip]
+            while bucket and now - bucket[0] > window:
+                bucket.popleft()
+            if len(bucket) >= cfg.mutation_rate_limit_per_minute:
+                return JSONResponse(
+                    status_code=429,
+                    headers={"Retry-After": "60"},
+                    content={"detail": "Rate limit exceeded for mutation requests. Try again shortly."},
+                )
+            bucket.append(now)
+
+            is_expensive = any(
+                seg in request.url.path
+                for seg in ("/observations", "/inspections", "/investigations", "/resume", "/counterfactual")
+            )
+            if is_expensive:
+                ai_bucket = gemini_hits[client_ip]
+                while ai_bucket and now - ai_bucket[0] > window:
+                    ai_bucket.popleft()
+                if len(ai_bucket) >= cfg.gemini_rate_limit_per_minute:
+                    return JSONResponse(
+                        status_code=429,
+                        headers={"Retry-After": "60"},
+                        content={"detail": "AI verification rate limit exceeded. Please wait a minute."},
+                    )
+                ai_bucket.append(now)
+
+        return await call_next(request)
 
     app.add_middleware(
         CORSMiddleware,

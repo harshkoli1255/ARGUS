@@ -10,11 +10,25 @@ import type {
   ReviewQueueItem,
 } from "../types/argus";
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+const RAW_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "")
+  .trim()
+  .replace(/\/+$/, "");
+
+export const API_BASE_URL = RAW_API_BASE_URL || "http://127.0.0.1:8000";
+
+function withDemoHeaders(headers?: HeadersInit): HeadersInit | undefined {
+  const token = (import.meta.env.VITE_DEMO_ACCESS_TOKEN ?? "").trim();
+  if (!token) return headers;
+  const merged = new Headers(headers);
+  merged.set("X-ARGUS-Demo-Token", token);
+  return merged;
+}
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, init);
+  const res = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers: withDemoHeaders(init?.headers),
+  });
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {

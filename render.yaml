@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: argus-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeploy: false
+    envVars:
+      - key: ARGUS_ENV
+        value: production
+      - key: ARGUS_PROJECT_DATA_DIR
+        value: /app/data/sample_projects
+      - key: ARGUS_DATABASE_URL
+        value: sqlite:////app/runtime/argus.db
+      - key: ARGUS_EVIDENCE_STORAGE_DIR
+        value: /app/runtime/evidence
+      - key: ARGUS_MUTATION_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: ARGUS_GEMINI_RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: ARGUS_CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ARGUS_DEMO_ACCESS_TOKEN
+        sync: false
