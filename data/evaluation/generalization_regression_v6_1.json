@@ -1,0 +1,118 @@
+[
+  {
+    "scenario_id": "GEN-REG-01",
+    "split": "developer_generalization_regression",
+    "category": "general_observation_clean",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "GENERAL_OBSERVATION",
+    "input_observations": {
+      "asset_tag_hint": "MER-PMP-01",
+      "location_marker": "MER-F1-MECH",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-HPMP-950"
+        },
+        {
+          "name": "category",
+          "value": "Centrifugal Pump"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "GEN-REG-02",
+    "split": "developer_generalization_regression",
+    "category": "general_observation_clean",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "GENERAL_OBSERVATION",
+    "input_observations": {
+      "asset_tag_hint": "MER-UPS-01",
+      "location_marker": "MER-F2-ELEC",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-HUPS-500"
+        },
+        {
+          "name": "category",
+          "value": "UPS"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "GEN-REG-05",
+    "split": "developer_generalization_regression",
+    "category": "storage_or_receiving_staged",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "STORAGE_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "MER-PMP-01",
+      "location_marker": "MER-F1-RECV",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-HPMP-950"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "GEN-REG-06",
+    "split": "developer_generalization_regression",
+    "category": "storage_or_receiving_staged",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "STORAGE_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "MER-UPS-01",
+      "location_marker": "MER-F1-RECV",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-HUPS-500"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "GEN-REG-09",
+    "split": "developer_generalization_regression",
+    "category": "model_mismatch_meridian",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "MER-PMP-01",
+      "location_marker": "MER-F1-MECH",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "BAD-MODEL-000"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "GEN-REG-10",
+    "split": "developer_generalization_regression",
+    "category": "model_mismatch_meridian",
+    "project_id": "PROJECT-MERIDIAN",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "MER-UPS-01",
+      "location_marker": "MER-F2-ELEC",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "BAD-MODEL-000"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  }
+]

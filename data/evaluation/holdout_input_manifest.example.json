@@ -1,0 +1,17 @@
+{
+  "manifest_version": "1.0.0",
+  "notes": "Input-only holdout manifest example. Never include expected outcomes, finding types, or answer-disclosing labels.",
+  "cases": [
+    {
+      "case_id": "HOLD-001",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "image_paths": [
+        "data/sample_projects/project_apex/observations/obs_01_nameplate.png"
+      ],
+      "text_note": "Field check at receiving/staging area",
+      "location_marker": null,
+      "asset_tag_hint": null
+    }
+  ]
+}

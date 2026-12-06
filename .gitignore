@@ -1,0 +1,42 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+*.local
+
+# Local Database & Runtime Artifacts
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/evidence/
+apps/web/test-results/
+apps/web/playwright-report/
+submission/backups/
+*.log
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/

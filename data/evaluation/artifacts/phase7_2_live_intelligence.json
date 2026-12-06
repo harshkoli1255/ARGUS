@@ -1,0 +1,231 @@
+{
+  "provider_mode": "local_ocr_qr_deterministic",
+  "cases": [
+    {
+      "case": "A_correct_equipment_general",
+      "project_id": "PROJECT-APEX",
+      "intent": "GENERAL_OBSERVATION",
+      "expected": "VERIFIED_AGAINST_RECORDS",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "VERIFIED_AGAINST_RECORDS",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 350.85
+    },
+    {
+      "case": "B_wrong_location",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "MISMATCH_DETECTED",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "MISMATCH_DETECTED",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [
+        "FND-LOCATION_MISMATCH",
+        "FND-SCHEDULE_DEPENDENCY_EXPOSURE"
+      ],
+      "evidence_refs": 2,
+      "tool_steps": 8,
+      "latency_ms": 306.38
+    },
+    {
+      "case": "C_wrong_voltage",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "MISMATCH_DETECTED",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "MISMATCH_DETECTED",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [
+        "FND-SPECIFICATION_MISMATCH-voltage_v",
+        "FND-SCHEDULE_DEPENDENCY_EXPOSURE"
+      ],
+      "evidence_refs": 3,
+      "tool_steps": 8,
+      "latency_ms": 262.57
+    },
+    {
+      "case": "D_unknown_asset",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "NEEDS_MORE_EVIDENCE",
+      "actual_state": "AWAITING_EVIDENCE",
+      "actual_verdict": "NEEDS_MORE_EVIDENCE",
+      "installation_approved": false,
+      "matched_asset": null,
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 386.29
+    },
+    {
+      "case": "E_conflicting_qr_and_label",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "HUMAN_REVIEW_REQUIRED",
+      "actual_state": "AWAITING_HUMAN_REVIEW",
+      "actual_verdict": "HUMAN_REVIEW_REQUIRED",
+      "installation_approved": false,
+      "matched_asset": null,
+      "findings": [
+        "FND-CONFLICTING_IDENTIFIERS"
+      ],
+      "evidence_refs": 1,
+      "tool_steps": 8,
+      "latency_ms": 455.91
+    },
+    {
+      "case": "F_blurred_nameplate",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "NEEDS_MORE_EVIDENCE",
+      "actual_state": "AWAITING_EVIDENCE",
+      "actual_verdict": "NEEDS_MORE_EVIDENCE",
+      "installation_approved": false,
+      "matched_asset": null,
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 244.22
+    },
+    {
+      "case": "G_missing_location",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "NEEDS_MORE_EVIDENCE",
+      "actual_state": "AWAITING_EVIDENCE",
+      "actual_verdict": "NEEDS_MORE_EVIDENCE",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 315.01
+    },
+    {
+      "case": "H_simultaneous_model_and_location",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "MISMATCH_DETECTED",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "MISMATCH_DETECTED",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [
+        "FND-EQUIPMENT_MODEL_MISMATCH-model_number",
+        "FND-LOCATION_MISMATCH",
+        "FND-SCHEDULE_DEPENDENCY_EXPOSURE"
+      ],
+      "evidence_refs": 4,
+      "tool_steps": 8,
+      "latency_ms": 259.48
+    },
+    {
+      "case": "I_delivery_receiving_valid",
+      "project_id": "PROJECT-MERIDIAN",
+      "intent": "DELIVERY_RECEIVING",
+      "expected": "VERIFIED_AGAINST_RECORDS or NEEDS_MORE_EVIDENCE",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "VERIFIED_AGAINST_RECORDS",
+      "installation_approved": false,
+      "matched_asset": "ASSET-MER-PMP-01",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 256.4
+    },
+    {
+      "case": "J_delivery_quantity_excess",
+      "project_id": "PROJECT-APEX",
+      "intent": "DELIVERY_RECEIVING",
+      "expected": "MISMATCH_DETECTED",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "MISMATCH_DETECTED",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [
+        "FND-DELIVERY_QUANTITY_MISMATCH",
+        "FND-SCHEDULE_DEPENDENCY_EXPOSURE"
+      ],
+      "evidence_refs": 2,
+      "tool_steps": 8,
+      "latency_ms": 258.65
+    },
+    {
+      "case": "K_delivery_missing_qty",
+      "project_id": "PROJECT-APEX",
+      "intent": "DELIVERY_RECEIVING",
+      "expected": "NEEDS_MORE_EVIDENCE",
+      "actual_state": "AWAITING_EVIDENCE",
+      "actual_verdict": "NEEDS_MORE_EVIDENCE",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-CH-401",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 250.58
+    },
+    {
+      "case": "L_unapproved_doc_revision",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "HUMAN_REVIEW_REQUIRED",
+      "actual_state": "AWAITING_HUMAN_REVIEW",
+      "actual_verdict": "HUMAN_REVIEW_REQUIRED",
+      "installation_approved": false,
+      "matched_asset": "ASSET-APEX-UPS-104",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 250.31
+    },
+    {
+      "case": "M_missing_project_context_tag",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "NEEDS_MORE_EVIDENCE",
+      "actual_state": "AWAITING_EVIDENCE",
+      "actual_verdict": "NEEDS_MORE_EVIDENCE",
+      "installation_approved": false,
+      "matched_asset": null,
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 240.03
+    },
+    {
+      "case": "O_project_meridian_general",
+      "project_id": "PROJECT-MERIDIAN",
+      "intent": "GENERAL_OBSERVATION",
+      "expected": "VERIFIED_AGAINST_RECORDS",
+      "actual_state": "COMPLETED",
+      "actual_verdict": "VERIFIED_AGAINST_RECORDS",
+      "installation_approved": false,
+      "matched_asset": "ASSET-MER-PMP-01",
+      "findings": [],
+      "evidence_refs": 0,
+      "tool_steps": 7,
+      "latency_ms": 259.26
+    },
+    {
+      "case": "N_adaptive_pause_and_resume",
+      "project_id": "PROJECT-APEX",
+      "intent": "INSTALLATION_CHECK",
+      "expected": "AWAITING_EVIDENCE -> COMPLETED (MISMATCH_DETECTED)",
+      "initial_state": "AWAITING_EVIDENCE",
+      "resumed_state": "COMPLETED",
+      "actual_verdict": "MISMATCH_DETECTED",
+      "findings": [
+        "FND-LOCATION_MISMATCH",
+        "FND-SCHEDULE_DEPENDENCY_EXPOSURE"
+      ],
+      "tool_steps": 13,
+      "latency_ms": 310.61
+    }
+  ]
+}

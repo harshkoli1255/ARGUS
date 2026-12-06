@@ -1,0 +1,262 @@
+{
+  "synthetic_notice": "SYNTHETIC DATA NOTICE: All identifiers, vendors, specifications, and schedules in this document are 100% fictional and created solely for ARGUS development and evaluation.",
+  "count": 32,
+  "observations": [
+    {
+      "observation_file": "obs_01_nameplate.png",
+      "relative_path": "observations/obs_01_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:57d266fca37cfa0114bc008f7b9c1b7e9900b20547c1fd436f91a4f7647af1c0"
+    },
+    {
+      "observation_file": "obs_02_nameplate.png",
+      "relative_path": "observations/obs_02_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:6feaffbe6d9a6858db97bf7a27a5a8ddbdce658d7f508e9bce96906f0f7b8284"
+    },
+    {
+      "observation_file": "obs_03_nameplate.png",
+      "relative_path": "observations/obs_03_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:a64210afc226d75f5fef85b9b1cfc6b42ab7eff57662039db21b90416e8f8e0b"
+    },
+    {
+      "observation_file": "obs_04_nameplate.png",
+      "relative_path": "observations/obs_04_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:1fc6974ace57d80c2dfbf29de704b46da97e89780c106ebc30eb0653a2dda493"
+    },
+    {
+      "observation_file": "obs_05_nameplate.png",
+      "relative_path": "observations/obs_05_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:770ab004d391f7eb928a30a6c60cb9616f84bcd8b9f7c8244c8e07b70c34fa6c"
+    },
+    {
+      "observation_file": "obs_06_nameplate.png",
+      "relative_path": "observations/obs_06_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:c76881bfb1723f9e5cbac3b758e14dc38c82a7d69351ff8b350ff74242c04609"
+    },
+    {
+      "observation_file": "obs_07_nameplate.png",
+      "relative_path": "observations/obs_07_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:232f6f8541573eb4b8834d1eebf71be3c3749fc5ffa62dd0c351be50b252c8e1"
+    },
+    {
+      "observation_file": "obs_08_nameplate.png",
+      "relative_path": "observations/obs_08_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:379cafef19e61318cce4a78f215d591bbb4f336236c9dbc0364becd949aa7cde"
+    },
+    {
+      "observation_file": "obs_09_nameplate.png",
+      "relative_path": "observations/obs_09_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:fe5ff75c18167a64b8cf7f6942b0e0d0582931e6961dde61b04dd65a0943b4fb"
+    },
+    {
+      "observation_file": "obs_10_nameplate.png",
+      "relative_path": "observations/obs_10_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:9f18261ee86b2667aa5438ef92c0e727845342c473479fea8187acfc263d7e7e"
+    },
+    {
+      "observation_file": "obs_11_nameplate.png",
+      "relative_path": "observations/obs_11_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:2a6a4985250631466493c6da057875524daa7a66b482e9499331eb34ee3c519d"
+    },
+    {
+      "observation_file": "obs_12_nameplate.png",
+      "relative_path": "observations/obs_12_nameplate.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Clear synthetic nameplate",
+      "content_hash": "sha256:06a7b738690b848772bc8c8d851ae7d4d86f108371a6abd03defdac4ea6c2826"
+    },
+    {
+      "observation_file": "obs_13_qr_location.png",
+      "relative_path": "observations/obs_13_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:cb0fbc070e07e6faf807c83a03c5a011135fc39005239aeea26eb252aba72ef5"
+    },
+    {
+      "observation_file": "obs_14_qr_location.png",
+      "relative_path": "observations/obs_14_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:2a0428202b0bbdb897933e9a8376b902b52aa8bb98d5bf059e8accb33d4d2b0b"
+    },
+    {
+      "observation_file": "obs_15_qr_location.png",
+      "relative_path": "observations/obs_15_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:b5c13c4af9408c7bfbe027cd638462d8f70ef479467b68b3fdbf06da26321790"
+    },
+    {
+      "observation_file": "obs_16_qr_location.png",
+      "relative_path": "observations/obs_16_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:0d8f255d150a08b66877c02759cad725a31cf726eccf94507b2f747bf8c526f4"
+    },
+    {
+      "observation_file": "obs_17_qr_location.png",
+      "relative_path": "observations/obs_17_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:a761faf6b0e232f1a3c35166382d5fb39782c94dff8870ca103f2f6243b71582"
+    },
+    {
+      "observation_file": "obs_18_qr_location.png",
+      "relative_path": "observations/obs_18_qr_location.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR location marker",
+      "content_hash": "sha256:8d51cf80d500c3b133a7108a594a2ee028e0ea31909b2ac4beaab2bd22186d72"
+    },
+    {
+      "observation_file": "obs_19_qr_asset.png",
+      "relative_path": "observations/obs_19_qr_asset.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR asset tag",
+      "content_hash": "sha256:2b3db9006e345b35db78c96737e381ae95b2bcdc53662bf98e36ee5eb2e9dd32"
+    },
+    {
+      "observation_file": "obs_20_qr_asset.png",
+      "relative_path": "observations/obs_20_qr_asset.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR asset tag",
+      "content_hash": "sha256:ce37ca2862d78545b84da20f88bd86f296fac5a0dfed4089d86740c2c21c248c"
+    },
+    {
+      "observation_file": "obs_21_qr_asset.png",
+      "relative_path": "observations/obs_21_qr_asset.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR asset tag",
+      "content_hash": "sha256:3a75ffcf48c966ffa329afcd36223f07d5d6d0cab100fce50c9e1d36b43f50f8"
+    },
+    {
+      "observation_file": "obs_22_qr_asset.png",
+      "relative_path": "observations/obs_22_qr_asset.png",
+      "modality": "qr",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Functional QR asset tag",
+      "content_hash": "sha256:a784a905f0782fca64e8da2ce211fde6fb1326593f2af8f20acd2e0cd33ba384"
+    },
+    {
+      "observation_file": "obs_23_delivery_label.png",
+      "relative_path": "observations/obs_23_delivery_label.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic delivery packaging label",
+      "content_hash": "sha256:6745a9a642c7683c06f7adf9403998085ef1b5a14a1c418250e2640b51ac5160"
+    },
+    {
+      "observation_file": "obs_24_delivery_label.png",
+      "relative_path": "observations/obs_24_delivery_label.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic delivery packaging label",
+      "content_hash": "sha256:153929b69e22334e0b5b9979f16e358ff53b42feb70df92370f080bcce4ab3dd"
+    },
+    {
+      "observation_file": "obs_25_delivery_label.png",
+      "relative_path": "observations/obs_25_delivery_label.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic delivery packaging label",
+      "content_hash": "sha256:f95bd3629bac7a0ea29d48eb6e0d55e2b7731aacfdb67c17367d1c45dd7d5270"
+    },
+    {
+      "observation_file": "obs_26_delivery_label.png",
+      "relative_path": "observations/obs_26_delivery_label.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic delivery packaging label",
+      "content_hash": "sha256:c4ba77b4790a9fabe7a842887a5b7cea3f1a8eb6f213058ee6c278d00c929b81"
+    },
+    {
+      "observation_file": "obs_27_blurred.png",
+      "relative_path": "observations/obs_27_blurred.png",
+      "modality": "image",
+      "provenance_classification": "augmented_synthetic",
+      "notes": "Gaussian blur augmentation (radius=3.2)",
+      "content_hash": "sha256:7430ee5777e6b680756dff560555faff5d2d1998d86c8b2f0e8e199baef2ea40"
+    },
+    {
+      "observation_file": "obs_28_rotated.png",
+      "relative_path": "observations/obs_28_rotated.png",
+      "modality": "image",
+      "provenance_classification": "augmented_synthetic",
+      "notes": "Rotated 17 degrees augmentation",
+      "content_hash": "sha256:0a28919f8ca5de1ea318b855fc515a494687d77d0e77906e6226a59246660048"
+    },
+    {
+      "observation_file": "obs_29_partial.png",
+      "relative_path": "observations/obs_29_partial.png",
+      "modality": "image",
+      "provenance_classification": "augmented_synthetic",
+      "notes": "Partial cropped nameplate (serial obscured)",
+      "content_hash": "sha256:2154eef9f4ab62dfa6e95d812391e5e567cf8d7a3bb3a110088cbf1162f689ae"
+    },
+    {
+      "observation_file": "obs_30_lowlight_lowres.png",
+      "relative_path": "observations/obs_30_lowlight_lowres.png",
+      "modality": "image",
+      "provenance_classification": "augmented_synthetic",
+      "notes": "Low-light + low-resolution augmentation",
+      "content_hash": "sha256:d01f1d09179405f4ac1f22f2494c645622c8efac6bbb78064c52c3695fec365e"
+    },
+    {
+      "observation_file": "obs_31_label_variant_a.png",
+      "relative_path": "observations/obs_31_label_variant_a.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic nameplate variant A",
+      "content_hash": "sha256:868e56755ab889af5f41d2ebcf7155d62a5b642e3a791542aa99109f3bb8467e"
+    },
+    {
+      "observation_file": "obs_32_label_variant_b.png",
+      "relative_path": "observations/obs_32_label_variant_b.png",
+      "modality": "image",
+      "provenance_classification": "programmatically_rendered_synthetic",
+      "notes": "Synthetic nameplate variant B",
+      "content_hash": "sha256:3c12b9a6e4a95ae097e63c8943c64af164f6935be49b8ccc6dc05570c7b4631e"
+    }
+  ]
+}

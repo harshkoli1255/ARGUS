@@ -1,0 +1,478 @@
+[
+  {
+    "scenario_id": "SCEN-EVALV2-01",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CH-401",
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-CHX-1200"
+        },
+        {
+          "name": "category",
+          "value": "Chiller"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-02",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CENT-102",
+      "location_marker": "LOC-F4-PUMP",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-PMP-180"
+        },
+        {
+          "name": "category",
+          "value": "Centrifugal Pump"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-03",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-SERV-106",
+      "location_marker": "LOC-F2-HALL-A",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-RCK-42U"
+        },
+        {
+          "name": "category",
+          "value": "Server Rack"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-04",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CHIL-108",
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-CHX-1200"
+        },
+        {
+          "name": "category",
+          "value": "Chiller"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-05",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CENT-110",
+      "location_marker": "LOC-F4-PUMP",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-PMP-180"
+        },
+        {
+          "name": "category",
+          "value": "Centrifugal Pump"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-06",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-SERV-114",
+      "location_marker": "LOC-F2-HALL-A",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-RCK-42U"
+        },
+        {
+          "name": "category",
+          "value": "Server Rack"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-07",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CHIL-116",
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-CHX-1200"
+        },
+        {
+          "name": "category",
+          "value": "Chiller"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-08",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "correct_equipment_correct_location",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CENT-118",
+      "location_marker": "LOC-F4-PUMP",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-PMP-180"
+        },
+        {
+          "name": "category",
+          "value": "Centrifugal Pump"
+        },
+        {
+          "name": "voltage_v",
+          "value": 480,
+          "unit": "V"
+        }
+      ]
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-09",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "location_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CENT-102",
+      "location_marker": "LOC-F1-RECV",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-PMP-180"
+        },
+        {
+          "name": "category",
+          "value": "Centrifugal Pump"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-10",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "spec_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-SWIT-103",
+      "location_marker": "LOC-F3-SWGR",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "WRONG-MODEL-X"
+        },
+        {
+          "name": "category",
+          "value": "Switchgear"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-11",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "location_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-UPS-104",
+      "location_marker": "LOC-F1-RECV",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-UPS-750"
+        },
+        {
+          "name": "category",
+          "value": "UPS"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-12",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "spec_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-TRAN-105",
+      "location_marker": "LOC-F3-DIST",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "WRONG-MODEL-X"
+        },
+        {
+          "name": "category",
+          "value": "Transformer"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-13",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "location_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-SERV-106",
+      "location_marker": "LOC-F1-RECV",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-RCK-42U"
+        },
+        {
+          "name": "category",
+          "value": "Server Rack"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-14",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "spec_mismatch",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-DIST-107",
+      "location_marker": "LOC-F3-DIST",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "WRONG-MODEL-X"
+        },
+        {
+          "name": "category",
+          "value": "Distribution Cabinet"
+        }
+      ]
+    },
+    "expected_inspection_status": "MISMATCH_DETECTED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-15",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "appropriate_abstention",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": null,
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": []
+    },
+    "expected_inspection_status": "NEEDS_MORE_EVIDENCE"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-16",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "appropriate_abstention",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "UNKNOWN-ASSET-888",
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": []
+    },
+    "expected_inspection_status": "NEEDS_MORE_EVIDENCE"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-17",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "appropriate_abstention",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CH-401",
+      "location_marker": null,
+      "observed_attributes": []
+    },
+    "expected_inspection_status": "NEEDS_MORE_EVIDENCE"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-18",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "appropriate_abstention",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-CH-401",
+      "location_marker": "LOC-F4-PR-B",
+      "observed_attributes": []
+    },
+    "expected_inspection_status": "NEEDS_MORE_EVIDENCE"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-19",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "human_review_escalation",
+    "project_id": "PROJECT-APEX",
+    "intent": "GENERAL_OBSERVATION",
+    "input_observations": {
+      "asset_tag_hint": "APEX-SWIT-103",
+      "location_marker": "LOC-F3-SWGR",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-SWG-4000"
+        }
+      ],
+      "conflicts": []
+    },
+    "expected_inspection_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-20",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "human_review_escalation",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-UPS-104",
+      "location_marker": "LOC-F3-UPS",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-UPS-750"
+        }
+      ],
+      "conflicts": [
+        {
+          "attribute_name": "location_marker",
+          "summary": "Conflicting QR markers"
+        }
+      ]
+    },
+    "expected_inspection_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-21",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "human_review_escalation",
+    "project_id": "PROJECT-APEX",
+    "intent": "GENERAL_OBSERVATION",
+    "input_observations": {
+      "asset_tag_hint": "APEX-TRAN-105",
+      "location_marker": "LOC-F3-DIST",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-TRF-2500"
+        }
+      ],
+      "conflicts": []
+    },
+    "expected_inspection_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "scenario_id": "SCEN-EVALV2-22",
+    "split": "evaluation_v2_corrected_diagnostic",
+    "category": "human_review_escalation",
+    "project_id": "PROJECT-APEX",
+    "intent": "INSTALLATION_CHECK",
+    "input_observations": {
+      "asset_tag_hint": "APEX-DIST-107",
+      "location_marker": "LOC-F3-DIST",
+      "observed_attributes": [
+        {
+          "name": "model_number",
+          "value": "SYNTH-PDU-400"
+        }
+      ],
+      "conflicts": [
+        {
+          "attribute_name": "location_marker",
+          "summary": "Conflicting QR markers"
+        }
+      ]
+    },
+    "expected_inspection_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

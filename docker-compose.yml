@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      ARGUS_PROJECT_DATA_DIR: /app/data/sample_projects
+      ARGUS_DATABASE_URL: sqlite:////app/runtime/argus.db
+      ARGUS_EVIDENCE_STORAGE_DIR: /app/runtime/evidence
+      ARGUS_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - argus_runtime:/app/runtime
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  argus_runtime:

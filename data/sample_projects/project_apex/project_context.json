@@ -1,0 +1,5053 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "schema_version": "1.0.0",
+    "project_id": "PROJECT-APEX",
+    "name": "Project APEX \u2014 Synthetic Data Center Campus",
+    "facility_type": "Hyperscale Data Center (Synthetic)",
+    "location_summary": "Synthetic Campus Block 1, Floors 1-4 (12 Installation Zones)",
+    "is_synthetic": true,
+    "provenance_note": "SYNTHETIC DATA NOTICE: All identifiers, vendors, specifications, and schedules in this document are 100% fictional and created solely for ARGUS development and evaluation."
+  },
+  "locations": [
+    {
+      "location_id": "LOC-F1-RECV",
+      "floor": "Floor 1",
+      "room": "Receiving Bay",
+      "zone": "Logistics & Receiving",
+      "marker_code": "QR-APEX-F1-RECV",
+      "location_type": "receiving",
+      "parent_location_id": "LOC-F1",
+      "adjacent_location_ids": [
+        "LOC-F1-STOR"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F1-STOR",
+      "floor": "Floor 1",
+      "room": "Equipment Storage",
+      "zone": "Warehouse West",
+      "marker_code": "QR-APEX-F1-STOR",
+      "location_type": "storage",
+      "parent_location_id": "LOC-F1",
+      "adjacent_location_ids": [
+        "LOC-F1-RECV",
+        "LOC-F1-STAGE"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F1-STAGE",
+      "floor": "Floor 1",
+      "room": "Material Staging",
+      "zone": "Rigging Lift Zone",
+      "marker_code": "QR-APEX-F1-STAGE",
+      "location_type": "staging",
+      "parent_location_id": "LOC-F1",
+      "adjacent_location_ids": [
+        "LOC-F1-STOR"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F2-HALL-A",
+      "floor": "Floor 2",
+      "room": "Data Hall A",
+      "zone": "Server Rack Zone 1",
+      "marker_code": "QR-APEX-F2-HALLA",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F2",
+      "adjacent_location_ids": [
+        "LOC-F2-COOL",
+        "LOC-F2-MECH"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F2-COOL",
+      "floor": "Floor 2",
+      "room": "Cooling Corridor",
+      "zone": "CRAH Gallery",
+      "marker_code": "QR-APEX-F2-COOL",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F2",
+      "adjacent_location_ids": [
+        "LOC-F2-HALL-A"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F2-MECH",
+      "floor": "Floor 2",
+      "room": "Mechanical Support Room",
+      "zone": "Aux Support",
+      "marker_code": "QR-APEX-F2-MECH",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F2",
+      "adjacent_location_ids": [
+        "LOC-F2-HALL-A"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F3-UPS",
+      "floor": "Floor 3",
+      "room": "UPS Room",
+      "zone": "Battery & UPS Bay",
+      "marker_code": "QR-APEX-F3-UPS",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F3",
+      "adjacent_location_ids": [
+        "LOC-F3-SWGR"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F3-SWGR",
+      "floor": "Floor 3",
+      "room": "Switchgear Room",
+      "zone": "MV/LV Switchgear",
+      "marker_code": "QR-APEX-F3-SWGR",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F3",
+      "adjacent_location_ids": [
+        "LOC-F3-UPS",
+        "LOC-F3-DIST"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F3-DIST",
+      "floor": "Floor 3",
+      "room": "Electrical Distribution",
+      "zone": "PDU & Panel Bay",
+      "marker_code": "QR-APEX-F3-DIST",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F3",
+      "adjacent_location_ids": [
+        "LOC-F3-SWGR"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F4-PR-B",
+      "floor": "Floor 4",
+      "room": "Plant Room B",
+      "zone": "Chiller Plant",
+      "marker_code": "QR-APEX-F4-PRB",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F4",
+      "adjacent_location_ids": [
+        "LOC-F4-PUMP",
+        "LOC-F4-COOL"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F4-PUMP",
+      "floor": "Floor 4",
+      "room": "Pump Room",
+      "zone": "Primary Chilled Water",
+      "marker_code": "QR-APEX-F4-PUMP",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F4",
+      "adjacent_location_ids": [
+        "LOC-F4-PR-B"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    },
+    {
+      "location_id": "LOC-F4-COOL",
+      "floor": "Floor 4",
+      "room": "Cooling Infrastructure",
+      "zone": "Heat Rejection Deck",
+      "marker_code": "QR-APEX-F4-COOL",
+      "location_type": "installation_zone",
+      "parent_location_id": "LOC-F4",
+      "adjacent_location_ids": [
+        "LOC-F4-PR-B"
+      ],
+      "schema_version": "1.0.0",
+      "project_id": "PROJECT-APEX",
+      "building": "Data Hall 1"
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CH-401",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CH-401",
+      "name": "Synthetic Chiller Unit APEX-CH-401",
+      "category": "Chiller",
+      "manufacturer": "Synthetic Thermal Systems Ltd.",
+      "model_number": "SYNTH-CHX-1200",
+      "serial_number": "SN-SYNTH-401-9000",
+      "planned_location_id": "LOC-F4-PR-B",
+      "last_known_location_id": "LOC-F4-PR-B",
+      "spec_id": "SPEC-CH-REV-B",
+      "po_line_id": "PO-LINE-001",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CRAH-301",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CRAH-301",
+      "name": "Synthetic CRAH Unit APEX-CRAH-301",
+      "category": "CRAH",
+      "manufacturer": "Synthetic Airflow Corp.",
+      "model_number": "SYNTH-AHU-450",
+      "serial_number": "SN-SYNTH-402-9001",
+      "planned_location_id": "LOC-F2-COOL",
+      "last_known_location_id": "LOC-F2-COOL",
+      "spec_id": "SPEC-CRAH-REV-A",
+      "po_line_id": "PO-LINE-002",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CENT-102",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CENT-102",
+      "name": "Synthetic Centrifugal Pump Unit APEX-CENT-102",
+      "category": "Centrifugal Pump",
+      "manufacturer": "Synthetic HydroFlow Inc.",
+      "model_number": "SYNTH-PMP-180",
+      "serial_number": "SN-SYNTH-403-9002",
+      "planned_location_id": "LOC-F4-PUMP",
+      "last_known_location_id": "LOC-F4-PUMP",
+      "spec_id": "SPEC-APEX-03",
+      "po_line_id": "PO-LINE-003",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SWIT-103",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SWIT-103",
+      "name": "Synthetic Switchgear Unit APEX-SWIT-103",
+      "category": "Switchgear",
+      "manufacturer": "Synthetic Power Grid Co.",
+      "model_number": "SYNTH-SWG-4000",
+      "serial_number": "SN-SYNTH-404-9003",
+      "planned_location_id": "LOC-F3-SWGR",
+      "last_known_location_id": "LOC-F3-SWGR",
+      "spec_id": "SPEC-APEX-04",
+      "po_line_id": "PO-LINE-004",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-UPS-104",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-UPS-104",
+      "name": "Synthetic UPS Unit APEX-UPS-104",
+      "category": "UPS",
+      "manufacturer": "Synthetic VoltGuard Ltd.",
+      "model_number": "SYNTH-UPS-750",
+      "serial_number": "SN-SYNTH-405-9004",
+      "planned_location_id": "LOC-F3-UPS",
+      "last_known_location_id": "LOC-F3-UPS",
+      "spec_id": "SPEC-APEX-05",
+      "po_line_id": "PO-LINE-005",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-TRAN-105",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-TRAN-105",
+      "name": "Synthetic Transformer Unit APEX-TRAN-105",
+      "category": "Transformer",
+      "manufacturer": "Synthetic CoreMag Corp.",
+      "model_number": "SYNTH-TRF-2500",
+      "serial_number": "SN-SYNTH-406-9005",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F3-DIST",
+      "spec_id": "SPEC-APEX-06",
+      "po_line_id": "PO-LINE-006",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SERV-106",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SERV-106",
+      "name": "Synthetic Server Rack Unit APEX-SERV-106",
+      "category": "Server Rack",
+      "manufacturer": "Synthetic Rackworks Inc.",
+      "model_number": "SYNTH-RCK-42U",
+      "serial_number": "SN-SYNTH-407-9006",
+      "planned_location_id": "LOC-F2-HALL-A",
+      "last_known_location_id": "LOC-F2-HALL-A",
+      "spec_id": "SPEC-APEX-07",
+      "po_line_id": "PO-LINE-007",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "rack_units": 42,
+        "max_power_density_kw": 25,
+        "dimensions_mm": "600x1200x2000",
+        "weight_kg": 145
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-DIST-107",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-DIST-107",
+      "name": "Synthetic Distribution Cabinet Unit APEX-DIST-107",
+      "category": "Distribution Cabinet",
+      "manufacturer": "Synthetic BusBar Systems",
+      "model_number": "SYNTH-PDU-400",
+      "serial_number": "SN-SYNTH-408-9007",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F3-DIST",
+      "spec_id": "SPEC-APEX-08",
+      "po_line_id": "PO-LINE-008",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 400,
+        "breaker_count": 42,
+        "phase": 3,
+        "weight_kg": 610
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CHIL-108",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CHIL-108",
+      "name": "Synthetic Chiller Unit APEX-CHIL-108",
+      "category": "Chiller",
+      "manufacturer": "Synthetic Thermal Systems Ltd.",
+      "model_number": "SYNTH-CHX-1200",
+      "serial_number": "SN-SYNTH-409-9008",
+      "planned_location_id": "LOC-F4-PR-B",
+      "last_known_location_id": "LOC-F4-PR-B",
+      "spec_id": "SPEC-APEX-09",
+      "po_line_id": "PO-LINE-009",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CRAH-109",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CRAH-109",
+      "name": "Synthetic CRAH Unit APEX-CRAH-109",
+      "category": "CRAH",
+      "manufacturer": "Synthetic Airflow Corp.",
+      "model_number": "SYNTH-AHU-450",
+      "serial_number": "SN-SYNTH-410-9009",
+      "planned_location_id": "LOC-F2-COOL",
+      "last_known_location_id": "LOC-F2-COOL",
+      "spec_id": "SPEC-APEX-10",
+      "po_line_id": "PO-LINE-010",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CENT-110",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CENT-110",
+      "name": "Synthetic Centrifugal Pump Unit APEX-CENT-110",
+      "category": "Centrifugal Pump",
+      "manufacturer": "Synthetic HydroFlow Inc.",
+      "model_number": "SYNTH-PMP-180",
+      "serial_number": "SN-SYNTH-411-9010",
+      "planned_location_id": "LOC-F4-PUMP",
+      "last_known_location_id": "LOC-F4-PUMP",
+      "spec_id": "SPEC-APEX-11",
+      "po_line_id": "PO-LINE-011",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SWIT-111",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SWIT-111",
+      "name": "Synthetic Switchgear Unit APEX-SWIT-111",
+      "category": "Switchgear",
+      "manufacturer": "Synthetic Power Grid Co.",
+      "model_number": "SYNTH-SWG-4000",
+      "serial_number": "SN-SYNTH-412-9011",
+      "planned_location_id": "LOC-F3-SWGR",
+      "last_known_location_id": "LOC-F3-SWGR",
+      "spec_id": "SPEC-APEX-12",
+      "po_line_id": "PO-LINE-012",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-UPS-112",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-UPS-112",
+      "name": "Synthetic UPS Unit APEX-UPS-112",
+      "category": "UPS",
+      "manufacturer": "Synthetic VoltGuard Ltd.",
+      "model_number": "SYNTH-UPS-750",
+      "serial_number": "SN-SYNTH-413-9012",
+      "planned_location_id": "LOC-F3-UPS",
+      "last_known_location_id": "LOC-F3-UPS",
+      "spec_id": "SPEC-APEX-13",
+      "po_line_id": "PO-LINE-013",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-TRAN-113",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-TRAN-113",
+      "name": "Synthetic Transformer Unit APEX-TRAN-113",
+      "category": "Transformer",
+      "manufacturer": "Synthetic CoreMag Corp.",
+      "model_number": "SYNTH-TRF-2500",
+      "serial_number": "SN-SYNTH-414-9013",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F3-DIST",
+      "spec_id": "SPEC-APEX-14",
+      "po_line_id": "PO-LINE-014",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SERV-114",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SERV-114",
+      "name": "Synthetic Server Rack Unit APEX-SERV-114",
+      "category": "Server Rack",
+      "manufacturer": "Synthetic Rackworks Inc.",
+      "model_number": "SYNTH-RCK-42U",
+      "serial_number": "SN-SYNTH-415-9014",
+      "planned_location_id": "LOC-F2-HALL-A",
+      "last_known_location_id": "LOC-F2-HALL-A",
+      "spec_id": "SPEC-APEX-15",
+      "po_line_id": "PO-LINE-015",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "rack_units": 42,
+        "max_power_density_kw": 25,
+        "dimensions_mm": "600x1200x2000",
+        "weight_kg": 145
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-DIST-115",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-DIST-115",
+      "name": "Synthetic Distribution Cabinet Unit APEX-DIST-115",
+      "category": "Distribution Cabinet",
+      "manufacturer": "Synthetic BusBar Systems",
+      "model_number": "SYNTH-PDU-400",
+      "serial_number": "SN-SYNTH-416-9015",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F3-DIST",
+      "spec_id": "SPEC-APEX-16",
+      "po_line_id": "PO-LINE-016",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 400,
+        "breaker_count": 42,
+        "phase": 3,
+        "weight_kg": 610
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CHIL-116",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CHIL-116",
+      "name": "Synthetic Chiller Unit APEX-CHIL-116",
+      "category": "Chiller",
+      "manufacturer": "Synthetic Thermal Systems Ltd.",
+      "model_number": "SYNTH-CHX-1200",
+      "serial_number": "SN-SYNTH-417-9016",
+      "planned_location_id": "LOC-F4-PR-B",
+      "last_known_location_id": "LOC-F4-PR-B",
+      "spec_id": "SPEC-APEX-17",
+      "po_line_id": "PO-LINE-017",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CRAH-117",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CRAH-117",
+      "name": "Synthetic CRAH Unit APEX-CRAH-117",
+      "category": "CRAH",
+      "manufacturer": "Synthetic Airflow Corp.",
+      "model_number": "SYNTH-AHU-450",
+      "serial_number": "SN-SYNTH-418-9017",
+      "planned_location_id": "LOC-F2-COOL",
+      "last_known_location_id": "LOC-F2-COOL",
+      "spec_id": "SPEC-APEX-18",
+      "po_line_id": "PO-LINE-018",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CENT-118",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CENT-118",
+      "name": "Synthetic Centrifugal Pump Unit APEX-CENT-118",
+      "category": "Centrifugal Pump",
+      "manufacturer": "Synthetic HydroFlow Inc.",
+      "model_number": "SYNTH-PMP-180",
+      "serial_number": "SN-SYNTH-419-9018",
+      "planned_location_id": "LOC-F4-PUMP",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-APEX-19",
+      "po_line_id": "PO-LINE-019",
+      "status": "STAGED",
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SWIT-119",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SWIT-119",
+      "name": "Synthetic Switchgear Unit APEX-SWIT-119",
+      "category": "Switchgear",
+      "manufacturer": "Synthetic Power Grid Co.",
+      "model_number": "SYNTH-SWG-4000",
+      "serial_number": "SN-SYNTH-420-9019",
+      "planned_location_id": "LOC-F3-SWGR",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-APEX-20",
+      "po_line_id": "PO-LINE-020",
+      "status": "STAGED",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-UPS-120",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-UPS-120",
+      "name": "Synthetic UPS Unit APEX-UPS-120",
+      "category": "UPS",
+      "manufacturer": "Synthetic VoltGuard Ltd.",
+      "model_number": "SYNTH-UPS-750",
+      "serial_number": "SN-SYNTH-421-9020",
+      "planned_location_id": "LOC-F3-UPS",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-CH-REV-B",
+      "po_line_id": "PO-LINE-021",
+      "status": "STAGED",
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-TRAN-121",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-TRAN-121",
+      "name": "Synthetic Transformer Unit APEX-TRAN-121",
+      "category": "Transformer",
+      "manufacturer": "Synthetic CoreMag Corp.",
+      "model_number": "SYNTH-TRF-2500",
+      "serial_number": "SN-SYNTH-422-9021",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-CRAH-REV-A",
+      "po_line_id": "PO-LINE-022",
+      "status": "STAGED",
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SERV-122",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SERV-122",
+      "name": "Synthetic Server Rack Unit APEX-SERV-122",
+      "category": "Server Rack",
+      "manufacturer": "Synthetic Rackworks Inc.",
+      "model_number": "SYNTH-RCK-42U",
+      "serial_number": "SN-SYNTH-423-9022",
+      "planned_location_id": "LOC-F2-HALL-A",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-APEX-03",
+      "po_line_id": "PO-LINE-023",
+      "status": "STAGED",
+      "attributes": {
+        "rack_units": 42,
+        "max_power_density_kw": 25,
+        "dimensions_mm": "600x1200x2000",
+        "weight_kg": 145
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-DIST-123",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-DIST-123",
+      "name": "Synthetic Distribution Cabinet Unit APEX-DIST-123",
+      "category": "Distribution Cabinet",
+      "manufacturer": "Synthetic BusBar Systems",
+      "model_number": "SYNTH-PDU-400",
+      "serial_number": "SN-SYNTH-424-9023",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-APEX-04",
+      "po_line_id": "PO-LINE-024",
+      "status": "STAGED",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 400,
+        "breaker_count": 42,
+        "phase": 3,
+        "weight_kg": 610
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CHIL-124",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CHIL-124",
+      "name": "Synthetic Chiller Unit APEX-CHIL-124",
+      "category": "Chiller",
+      "manufacturer": "Synthetic Thermal Systems Ltd.",
+      "model_number": "SYNTH-CHX-1200",
+      "serial_number": "SN-SYNTH-425-9024",
+      "planned_location_id": "LOC-F4-PR-B",
+      "last_known_location_id": "LOC-F1-STAGE",
+      "spec_id": "SPEC-APEX-05",
+      "po_line_id": "PO-LINE-025",
+      "status": "STAGED",
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CRAH-125",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CRAH-125",
+      "name": "Synthetic CRAH Unit APEX-CRAH-125",
+      "category": "CRAH",
+      "manufacturer": "Synthetic Airflow Corp.",
+      "model_number": "SYNTH-AHU-450",
+      "serial_number": "SN-SYNTH-426-9025",
+      "planned_location_id": "LOC-F2-COOL",
+      "last_known_location_id": "LOC-F1-STOR",
+      "spec_id": "SPEC-APEX-06",
+      "po_line_id": "PO-LINE-026",
+      "status": "STAGED",
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-CENT-126",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-CENT-126",
+      "name": "Synthetic Centrifugal Pump Unit APEX-CENT-126",
+      "category": "Centrifugal Pump",
+      "manufacturer": "Synthetic HydroFlow Inc.",
+      "model_number": "SYNTH-PMP-180",
+      "serial_number": "SN-SYNTH-427-9026",
+      "planned_location_id": "LOC-F4-PUMP",
+      "last_known_location_id": "LOC-F1-STOR",
+      "spec_id": "SPEC-APEX-07",
+      "po_line_id": "PO-LINE-027",
+      "status": "STAGED",
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-SWIT-127",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-SWIT-127",
+      "name": "Synthetic Switchgear Unit APEX-SWIT-127",
+      "category": "Switchgear",
+      "manufacturer": "Synthetic Power Grid Co.",
+      "model_number": "SYNTH-SWG-4000",
+      "serial_number": "SN-SYNTH-428-9027",
+      "planned_location_id": "LOC-F3-SWGR",
+      "last_known_location_id": "LOC-F1-STOR",
+      "spec_id": "SPEC-APEX-08",
+      "po_line_id": "PO-LINE-028",
+      "status": "STAGED",
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-UPS-128",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-UPS-128",
+      "name": "Synthetic UPS Unit APEX-UPS-128",
+      "category": "UPS",
+      "manufacturer": "Synthetic VoltGuard Ltd.",
+      "model_number": "SYNTH-UPS-750",
+      "serial_number": "SN-SYNTH-429-9028",
+      "planned_location_id": "LOC-F3-UPS",
+      "last_known_location_id": "LOC-F1-STOR",
+      "spec_id": "SPEC-APEX-09",
+      "po_line_id": "PO-LINE-029",
+      "status": "STAGED",
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-APEX-TRAN-129",
+      "project_id": "PROJECT-APEX",
+      "tag_number": "APEX-TRAN-129",
+      "name": "Synthetic Transformer Unit APEX-TRAN-129",
+      "category": "Transformer",
+      "manufacturer": "Synthetic CoreMag Corp.",
+      "model_number": "SYNTH-TRF-2500",
+      "serial_number": "SN-SYNTH-430-9029",
+      "planned_location_id": "LOC-F3-DIST",
+      "last_known_location_id": "LOC-F1-STOR",
+      "spec_id": "SPEC-APEX-10",
+      "po_line_id": "PO-LINE-030",
+      "status": "STAGED",
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      },
+      "is_synthetic": true
+    }
+  ],
+  "purchase_orders": [
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-001",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-001",
+      "vendor_name": "Synthetic Thermal Systems Ltd.",
+      "issued_date": "2026-09-10",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-001",
+          "po_id": "PO-SYNTH-001",
+          "item_description": "Synthetic Chiller Unit (Line 1)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-002",
+          "po_id": "PO-SYNTH-001",
+          "item_description": "Synthetic CRAH Unit (Line 2)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-003",
+          "po_id": "PO-SYNTH-001",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 3)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-004",
+          "po_id": "PO-SYNTH-001",
+          "item_description": "Synthetic Switchgear Unit (Line 4)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-005",
+          "po_id": "PO-SYNTH-001",
+          "item_description": "Synthetic UPS Unit (Line 5)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-002",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-002",
+      "vendor_name": "Synthetic Airflow Corp.",
+      "issued_date": "2026-09-11",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-006",
+          "po_id": "PO-SYNTH-002",
+          "item_description": "Synthetic Transformer Unit (Line 6)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-007",
+          "po_id": "PO-SYNTH-002",
+          "item_description": "Synthetic Server Rack Unit (Line 7)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-008",
+          "po_id": "PO-SYNTH-002",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 8)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-009",
+          "po_id": "PO-SYNTH-002",
+          "item_description": "Synthetic Chiller Unit (Line 9)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-010",
+          "po_id": "PO-SYNTH-002",
+          "item_description": "Synthetic CRAH Unit (Line 10)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-003",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-003",
+      "vendor_name": "Synthetic HydroFlow Inc.",
+      "issued_date": "2026-09-12",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-011",
+          "po_id": "PO-SYNTH-003",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 11)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-012",
+          "po_id": "PO-SYNTH-003",
+          "item_description": "Synthetic Switchgear Unit (Line 12)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-013",
+          "po_id": "PO-SYNTH-003",
+          "item_description": "Synthetic UPS Unit (Line 13)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-014",
+          "po_id": "PO-SYNTH-003",
+          "item_description": "Synthetic Transformer Unit (Line 14)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-015",
+          "po_id": "PO-SYNTH-003",
+          "item_description": "Synthetic Server Rack Unit (Line 15)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-004",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-004",
+      "vendor_name": "Synthetic Power Grid Co.",
+      "issued_date": "2026-09-13",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-016",
+          "po_id": "PO-SYNTH-004",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 16)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-017",
+          "po_id": "PO-SYNTH-004",
+          "item_description": "Synthetic Chiller Unit (Line 17)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-018",
+          "po_id": "PO-SYNTH-004",
+          "item_description": "Synthetic CRAH Unit (Line 18)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-019",
+          "po_id": "PO-SYNTH-004",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 19)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-020",
+          "po_id": "PO-SYNTH-004",
+          "item_description": "Synthetic Switchgear Unit (Line 20)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-005",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-005",
+      "vendor_name": "Synthetic VoltGuard Ltd.",
+      "issued_date": "2026-09-14",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-021",
+          "po_id": "PO-SYNTH-005",
+          "item_description": "Synthetic UPS Unit (Line 21)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-022",
+          "po_id": "PO-SYNTH-005",
+          "item_description": "Synthetic Transformer Unit (Line 22)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-023",
+          "po_id": "PO-SYNTH-005",
+          "item_description": "Synthetic Server Rack Unit (Line 23)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-024",
+          "po_id": "PO-SYNTH-005",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 24)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-025",
+          "po_id": "PO-SYNTH-005",
+          "item_description": "Synthetic Chiller Unit (Line 25)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-006",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-006",
+      "vendor_name": "Synthetic CoreMag Corp.",
+      "issued_date": "2026-09-15",
+      "status": "PARTIALLY_DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-026",
+          "po_id": "PO-SYNTH-006",
+          "item_description": "Synthetic CRAH Unit (Line 26)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-027",
+          "po_id": "PO-SYNTH-006",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 27)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-028",
+          "po_id": "PO-SYNTH-006",
+          "item_description": "Synthetic Switchgear Unit (Line 28)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-029",
+          "po_id": "PO-SYNTH-006",
+          "item_description": "Synthetic UPS Unit (Line 29)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-030",
+          "po_id": "PO-SYNTH-006",
+          "item_description": "Synthetic Transformer Unit (Line 30)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-007",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-007",
+      "vendor_name": "Synthetic Rackworks Inc.",
+      "issued_date": "2026-09-16",
+      "status": "OPEN",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-031",
+          "po_id": "PO-SYNTH-007",
+          "item_description": "Synthetic Server Rack Unit (Line 31)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-032",
+          "po_id": "PO-SYNTH-007",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 32)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-033",
+          "po_id": "PO-SYNTH-007",
+          "item_description": "Synthetic Chiller Unit (Line 33)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-034",
+          "po_id": "PO-SYNTH-007",
+          "item_description": "Synthetic CRAH Unit (Line 34)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-035",
+          "po_id": "PO-SYNTH-007",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 35)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-008",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-008",
+      "vendor_name": "Synthetic BusBar Systems",
+      "issued_date": "2026-09-17",
+      "status": "OPEN",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-036",
+          "po_id": "PO-SYNTH-008",
+          "item_description": "Synthetic Switchgear Unit (Line 36)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-037",
+          "po_id": "PO-SYNTH-008",
+          "item_description": "Synthetic UPS Unit (Line 37)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-038",
+          "po_id": "PO-SYNTH-008",
+          "item_description": "Synthetic Transformer Unit (Line 38)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-039",
+          "po_id": "PO-SYNTH-008",
+          "item_description": "Synthetic Server Rack Unit (Line 39)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-040",
+          "po_id": "PO-SYNTH-008",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 40)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-009",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-009",
+      "vendor_name": "Synthetic Thermal Systems Ltd.",
+      "issued_date": "2026-09-18",
+      "status": "OPEN",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-041",
+          "po_id": "PO-SYNTH-009",
+          "item_description": "Synthetic Chiller Unit (Line 41)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-042",
+          "po_id": "PO-SYNTH-009",
+          "item_description": "Synthetic CRAH Unit (Line 42)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-043",
+          "po_id": "PO-SYNTH-009",
+          "item_description": "Synthetic Centrifugal Pump Unit (Line 43)",
+          "expected_model_number": "SYNTH-PMP-180",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-044",
+          "po_id": "PO-SYNTH-009",
+          "item_description": "Synthetic Switchgear Unit (Line 44)",
+          "expected_model_number": "SYNTH-SWG-4000",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-045",
+          "po_id": "PO-SYNTH-009",
+          "item_description": "Synthetic UPS Unit (Line 45)",
+          "expected_model_number": "SYNTH-UPS-750",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-SYNTH-010",
+      "project_id": "PROJECT-APEX",
+      "po_number": "SYNTH-PO-2026-010",
+      "vendor_name": "Synthetic Airflow Corp.",
+      "issued_date": "2026-09-19",
+      "status": "OPEN",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-046",
+          "po_id": "PO-SYNTH-010",
+          "item_description": "Synthetic Transformer Unit (Line 46)",
+          "expected_model_number": "SYNTH-TRF-2500",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-047",
+          "po_id": "PO-SYNTH-010",
+          "item_description": "Synthetic Server Rack Unit (Line 47)",
+          "expected_model_number": "SYNTH-RCK-42U",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-048",
+          "po_id": "PO-SYNTH-010",
+          "item_description": "Synthetic Distribution Cabinet Unit (Line 48)",
+          "expected_model_number": "SYNTH-PDU-400",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-049",
+          "po_id": "PO-SYNTH-010",
+          "item_description": "Synthetic Chiller Unit (Line 49)",
+          "expected_model_number": "SYNTH-CHX-1200",
+          "ordered_quantity": 1,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "PO-LINE-050",
+          "po_id": "PO-SYNTH-010",
+          "item_description": "Synthetic CRAH Unit (Line 50)",
+          "expected_model_number": "SYNTH-AHU-450",
+          "ordered_quantity": 1,
+          "unit": "each"
+        }
+      ]
+    }
+  ],
+  "specifications": [
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-CH-REV-B",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Chiller Specification #1",
+      "revision": "Rev B",
+      "approved_date": "2026-10-01",
+      "is_synthetic": true,
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-CRAH-REV-A",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic CRAH Specification #2",
+      "revision": "Rev A",
+      "approved_date": "2026-10-02",
+      "is_synthetic": true,
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-03",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Centrifugal Pump Specification #3",
+      "revision": "Rev C",
+      "approved_date": "2026-10-03",
+      "is_synthetic": true,
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-04",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Switchgear Specification #4",
+      "revision": "Rev B",
+      "approved_date": "2026-10-04",
+      "is_synthetic": true,
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-05",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic UPS Specification #5",
+      "revision": "Rev A",
+      "approved_date": "2026-10-05",
+      "is_synthetic": true,
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-06",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Transformer Specification #6",
+      "revision": "Rev C",
+      "approved_date": "2026-10-06",
+      "is_synthetic": true,
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-07",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Server Rack Specification #7",
+      "revision": "Rev B",
+      "approved_date": "2026-10-07",
+      "is_synthetic": true,
+      "attributes": {
+        "rack_units": 42,
+        "max_power_density_kw": 25,
+        "dimensions_mm": "600x1200x2000",
+        "weight_kg": 145
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-08",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Distribution Cabinet Specification #8",
+      "revision": "Rev A",
+      "approved_date": "2026-10-08",
+      "is_synthetic": true,
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 400,
+        "breaker_count": 42,
+        "phase": 3,
+        "weight_kg": 610
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-09",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Chiller Specification #9",
+      "revision": "Rev C",
+      "approved_date": "2026-10-09",
+      "is_synthetic": true,
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-10",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic CRAH Specification #10",
+      "revision": "Rev B",
+      "approved_date": "2026-10-10",
+      "is_synthetic": true,
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-11",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Centrifugal Pump Specification #11",
+      "revision": "Rev A",
+      "approved_date": "2026-10-11",
+      "is_synthetic": true,
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-12",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Switchgear Specification #12",
+      "revision": "Rev C",
+      "approved_date": "2026-10-12",
+      "is_synthetic": true,
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-13",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic UPS Specification #13",
+      "revision": "Rev B",
+      "approved_date": "2026-10-13",
+      "is_synthetic": true,
+      "attributes": {
+        "power_rating_kva": 750,
+        "voltage_v": 480,
+        "autonomy_min": 15,
+        "phase": 3,
+        "weight_kg": 2900
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-14",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Transformer Specification #14",
+      "revision": "Rev A",
+      "approved_date": "2026-10-14",
+      "is_synthetic": true,
+      "attributes": {
+        "power_rating_kva": 2500,
+        "primary_voltage_v": 13800,
+        "secondary_voltage_v": 480,
+        "impedance_pct": 5.75,
+        "weight_kg": 4800
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-15",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Server Rack Specification #15",
+      "revision": "Rev C",
+      "approved_date": "2026-10-15",
+      "is_synthetic": true,
+      "attributes": {
+        "rack_units": 42,
+        "max_power_density_kw": 25,
+        "dimensions_mm": "600x1200x2000",
+        "weight_kg": 145
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-16",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Distribution Cabinet Specification #16",
+      "revision": "Rev B",
+      "approved_date": "2026-10-16",
+      "is_synthetic": true,
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 400,
+        "breaker_count": 42,
+        "phase": 3,
+        "weight_kg": 610
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-17",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Chiller Specification #17",
+      "revision": "Rev A",
+      "approved_date": "2026-10-17",
+      "is_synthetic": true,
+      "attributes": {
+        "cooling_capacity_kw": 1200,
+        "voltage_v": 480,
+        "phase": 3,
+        "refrigerant": "SYNTH-R1",
+        "weight_kg": 6400
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-18",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic CRAH Specification #18",
+      "revision": "Rev C",
+      "approved_date": "2026-10-18",
+      "is_synthetic": true,
+      "attributes": {
+        "airflow_cfm": 24000,
+        "cooling_capacity_kw": 450,
+        "voltage_v": 480,
+        "phase": 3,
+        "weight_kg": 1850
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-19",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Centrifugal Pump Specification #19",
+      "revision": "Rev B",
+      "approved_date": "2026-10-19",
+      "is_synthetic": true,
+      "attributes": {
+        "flow_rate_gpm": 1800,
+        "head_ft": 95,
+        "motor_power_kw": 75,
+        "voltage_v": 480,
+        "weight_kg": 920
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-APEX-20",
+      "project_id": "PROJECT-APEX",
+      "title": "Synthetic Switchgear Specification #20",
+      "revision": "Rev A",
+      "approved_date": "2026-10-20",
+      "is_synthetic": true,
+      "attributes": {
+        "voltage_v": 480,
+        "current_rating_a": 4000,
+        "interrupt_kaic": 65,
+        "phase": 3,
+        "weight_kg": 3200
+      }
+    }
+  ],
+  "documents": [
+    {
+      "schema_version": "1.0.0",
+      "document_id": "DOC-MECH-004",
+      "project_id": "PROJECT-APEX",
+      "doc_number": "DWG-APEX-M-004",
+      "title": "Equipment Installation Plan (Synthetic)",
+      "doc_type": "installation_plan",
+      "current_revision": "Rev B",
+      "is_synthetic": true,
+      "revisions": [
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev A",
+          "issued_date": "2026-09-01",
+          "status": "SUPERSEDED",
+          "summary": "Initial placement in Floor 3 Plant Room A (superseded).",
+          "content_hash": "sha256:c56f363b0ddd5228b0a75af2ddd3fb4cbd174924cb9eae99daebd7c8a1b0e983"
+        },
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev B",
+          "issued_date": "2026-10-05",
+          "status": "ISSUED_FOR_CONSTRUCTION",
+          "summary": "Updated placement across Floors 2-4 including APEX-CH-401 in LOC-F4-PR-B.",
+          "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "document_id": "DOC-PO-001",
+      "project_id": "PROJECT-APEX",
+      "doc_number": "DWG-APEX-PO-001",
+      "title": "Purchase Order Ledger (Synthetic)",
+      "doc_type": "purchase_order_ledger",
+      "current_revision": "Rev B",
+      "is_synthetic": true,
+      "revisions": [
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev B",
+          "issued_date": "2026-10-01",
+          "status": "APPROVED",
+          "summary": "50 PO lines across 10 synthetic orders.",
+          "content_hash": "sha256:2966ebf17d3e217ea0d901d1c107029e1b520ce002826a9c89a59fce089db7f3"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "document_id": "DOC-SPEC-002",
+      "project_id": "PROJECT-APEX",
+      "doc_number": "DWG-APEX-SPEC-002",
+      "title": "Approved Equipment Specifications (Synthetic)",
+      "doc_type": "specification",
+      "current_revision": "Rev B",
+      "is_synthetic": true,
+      "revisions": [
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev A",
+          "issued_date": "2026-09-15",
+          "status": "SUPERSEDED",
+          "summary": "Draft 400V spec.",
+          "content_hash": "sha256:5d5eb07551a26a8db78e771033614232bddcdac859b2927d1f1dacee7030b190"
+        },
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev B",
+          "issued_date": "2026-10-05",
+          "status": "ISSUED_FOR_CONSTRUCTION",
+          "summary": "Approved 480V 3-phase specs.",
+          "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "document_id": "DOC-ELEC-009",
+      "project_id": "PROJECT-APEX",
+      "doc_number": "DWG-APEX-E-009",
+      "title": "Electrical UPS Bay Addendum (Synthetic)",
+      "doc_type": "electrical_plan",
+      "current_revision": "Rev C",
+      "is_synthetic": true,
+      "revisions": [
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev C",
+          "issued_date": "2026-11-20",
+          "status": "DRAFT_UNAPPROVED",
+          "summary": "Unapproved draft revision for UPS bay.",
+          "content_hash": "sha256:0a14da5a0addb241416ea664d73fad2c273351ca58479a857d9d465a6925ebd2"
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-001",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-001",
+      "po_line_id": "PO-LINE-001",
+      "received_quantity": 1,
+      "received_at": "2026-11-01T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-002",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-001",
+      "po_line_id": "PO-LINE-002",
+      "received_quantity": 1,
+      "received_at": "2026-11-02T08:30:00+00:00",
+      "received_location_id": "LOC-F2-COOL",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-003",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-001",
+      "po_line_id": "PO-LINE-003",
+      "received_quantity": 1,
+      "received_at": "2026-11-03T08:30:00+00:00",
+      "received_location_id": "LOC-F4-PUMP",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-004",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-001",
+      "po_line_id": "PO-LINE-004",
+      "received_quantity": 1,
+      "received_at": "2026-11-04T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-005",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-001",
+      "po_line_id": "PO-LINE-005",
+      "received_quantity": 1,
+      "received_at": "2026-11-05T08:30:00+00:00",
+      "received_location_id": "LOC-F3-UPS",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-006",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-002",
+      "po_line_id": "PO-LINE-006",
+      "received_quantity": 1,
+      "received_at": "2026-11-06T08:30:00+00:00",
+      "received_location_id": "LOC-F3-DIST",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-007",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-002",
+      "po_line_id": "PO-LINE-007",
+      "received_quantity": 1,
+      "received_at": "2026-11-07T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-008",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-002",
+      "po_line_id": "PO-LINE-008",
+      "received_quantity": 1,
+      "received_at": "2026-11-08T08:30:00+00:00",
+      "received_location_id": "LOC-F3-DIST",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-009",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-002",
+      "po_line_id": "PO-LINE-009",
+      "received_quantity": 1,
+      "received_at": "2026-11-09T08:30:00+00:00",
+      "received_location_id": "LOC-F4-PR-B",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-010",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-002",
+      "po_line_id": "PO-LINE-010",
+      "received_quantity": 1,
+      "received_at": "2026-11-10T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-011",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-003",
+      "po_line_id": "PO-LINE-011",
+      "received_quantity": 1,
+      "received_at": "2026-11-11T08:30:00+00:00",
+      "received_location_id": "LOC-F4-PUMP",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-012",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-003",
+      "po_line_id": "PO-LINE-012",
+      "received_quantity": 1,
+      "received_at": "2026-11-12T08:30:00+00:00",
+      "received_location_id": "LOC-F3-SWGR",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-013",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-003",
+      "po_line_id": "PO-LINE-013",
+      "received_quantity": 1,
+      "received_at": "2026-11-13T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-014",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-003",
+      "po_line_id": "PO-LINE-014",
+      "received_quantity": 1,
+      "received_at": "2026-11-14T08:30:00+00:00",
+      "received_location_id": "LOC-F3-DIST",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-015",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-003",
+      "po_line_id": "PO-LINE-015",
+      "received_quantity": 0,
+      "received_at": "2026-11-15T08:30:00+00:00",
+      "received_location_id": "LOC-F2-HALL-A",
+      "condition_notes": "Short delivery noted at gate",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-016",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-004",
+      "po_line_id": "PO-LINE-016",
+      "received_quantity": 1,
+      "received_at": "2026-11-16T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-017",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-004",
+      "po_line_id": "PO-LINE-017",
+      "received_quantity": 1,
+      "received_at": "2026-11-17T08:30:00+00:00",
+      "received_location_id": "LOC-F4-PR-B",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-018",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-004",
+      "po_line_id": "PO-LINE-018",
+      "received_quantity": 1,
+      "received_at": "2026-11-18T08:30:00+00:00",
+      "received_location_id": "LOC-F2-COOL",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-019",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-004",
+      "po_line_id": "PO-LINE-019",
+      "received_quantity": 1,
+      "received_at": "2026-11-19T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-020",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-004",
+      "po_line_id": "PO-LINE-020",
+      "received_quantity": 1,
+      "received_at": "2026-11-20T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STAGE",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-021",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-005",
+      "po_line_id": "PO-LINE-021",
+      "received_quantity": 1,
+      "received_at": "2026-11-21T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STAGE",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-022",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-005",
+      "po_line_id": "PO-LINE-022",
+      "received_quantity": 1,
+      "received_at": "2026-11-22T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-023",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-005",
+      "po_line_id": "PO-LINE-023",
+      "received_quantity": 1,
+      "received_at": "2026-11-23T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STAGE",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-024",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-005",
+      "po_line_id": "PO-LINE-024",
+      "received_quantity": 1,
+      "received_at": "2026-11-24T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STAGE",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-025",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-005",
+      "po_line_id": "PO-LINE-025",
+      "received_quantity": 1,
+      "received_at": "2026-11-25T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-026",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-006",
+      "po_line_id": "PO-LINE-026",
+      "received_quantity": 1,
+      "received_at": "2026-11-26T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STOR",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-027",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-006",
+      "po_line_id": "PO-LINE-027",
+      "received_quantity": 1,
+      "received_at": "2026-11-27T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STOR",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-028",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-006",
+      "po_line_id": "PO-LINE-028",
+      "received_quantity": 1,
+      "received_at": "2026-11-28T08:30:00+00:00",
+      "received_location_id": "LOC-F1-RECV",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-029",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-006",
+      "po_line_id": "PO-LINE-029",
+      "received_quantity": 1,
+      "received_at": "2026-11-29T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STOR",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-2026-030",
+      "project_id": "PROJECT-APEX",
+      "po_id": "PO-SYNTH-006",
+      "po_line_id": "PO-LINE-030",
+      "received_quantity": 1,
+      "received_at": "2026-11-30T08:30:00+00:00",
+      "received_location_id": "LOC-F1-STOR",
+      "condition_notes": "Synthetic gate check passed",
+      "is_synthetic": true
+    }
+  ],
+  "schedule_activities": [
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-RIG-CH401",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CH-401",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CH-401"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-ELEC-CH401"
+      ],
+      "planned_start": "2026-12-01",
+      "planned_end": "2026-12-03",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-ELEC-CH401",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-301",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-301"
+      ],
+      "predecessor_ids": [
+        "ACT-RIG-CH401"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-02",
+      "planned_end": "2026-12-04",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-003",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CENT-102",
+      "location_id": "LOC-F4-PUMP",
+      "asset_ids": [
+        "ASSET-APEX-CENT-102"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-004"
+      ],
+      "planned_start": "2026-12-03",
+      "planned_end": "2026-12-05",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-004",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-SWIT-103",
+      "location_id": "LOC-F3-SWGR",
+      "asset_ids": [
+        "ASSET-APEX-SWIT-103"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-003"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-04",
+      "planned_end": "2026-12-06",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-005",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-UPS-104",
+      "location_id": "LOC-F3-UPS",
+      "asset_ids": [
+        "ASSET-APEX-UPS-104"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-006"
+      ],
+      "planned_start": "2026-12-05",
+      "planned_end": "2026-12-07",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-006",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-TRAN-105",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-TRAN-105"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-005"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-06",
+      "planned_end": "2026-12-08",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-007",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-SERV-106",
+      "location_id": "LOC-F2-HALL-A",
+      "asset_ids": [
+        "ASSET-APEX-SERV-106"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-008"
+      ],
+      "planned_start": "2026-12-07",
+      "planned_end": "2026-12-09",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-008",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-DIST-107",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-DIST-107"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-007"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-08",
+      "planned_end": "2026-12-10",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-009",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CHIL-108",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CHIL-108"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-010"
+      ],
+      "planned_start": "2026-12-09",
+      "planned_end": "2026-12-11",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-010",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-109",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-109"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-009"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-10",
+      "planned_end": "2026-12-12",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-011",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CENT-110",
+      "location_id": "LOC-F4-PUMP",
+      "asset_ids": [
+        "ASSET-APEX-CENT-110"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-012"
+      ],
+      "planned_start": "2026-12-11",
+      "planned_end": "2026-12-13",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-012",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-SWIT-111",
+      "location_id": "LOC-F3-SWGR",
+      "asset_ids": [
+        "ASSET-APEX-SWIT-111"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-011"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-12",
+      "planned_end": "2026-12-14",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-013",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-UPS-112",
+      "location_id": "LOC-F3-UPS",
+      "asset_ids": [
+        "ASSET-APEX-UPS-112"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-014"
+      ],
+      "planned_start": "2026-12-13",
+      "planned_end": "2026-12-15",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-014",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-TRAN-113",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-TRAN-113"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-013"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-14",
+      "planned_end": "2026-12-16",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-015",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-SERV-114",
+      "location_id": "LOC-F2-HALL-A",
+      "asset_ids": [
+        "ASSET-APEX-SERV-114"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-016"
+      ],
+      "planned_start": "2026-12-15",
+      "planned_end": "2026-12-17",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-016",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-DIST-115",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-DIST-115"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-015"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-16",
+      "planned_end": "2026-12-18",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-017",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CHIL-116",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CHIL-116"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-018"
+      ],
+      "planned_start": "2026-12-17",
+      "planned_end": "2026-12-19",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-018",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-117",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-117"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-017"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-18",
+      "planned_end": "2026-12-20",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-019",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CENT-118",
+      "location_id": "LOC-F4-PUMP",
+      "asset_ids": [
+        "ASSET-APEX-CENT-118"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-020"
+      ],
+      "planned_start": "2026-12-19",
+      "planned_end": "2026-12-21",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-020",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-SWIT-119",
+      "location_id": "LOC-F3-SWGR",
+      "asset_ids": [
+        "ASSET-APEX-SWIT-119"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-019"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-20",
+      "planned_end": "2026-12-22",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-021",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-UPS-120",
+      "location_id": "LOC-F3-UPS",
+      "asset_ids": [
+        "ASSET-APEX-UPS-120"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-022"
+      ],
+      "planned_start": "2026-12-01",
+      "planned_end": "2026-12-03",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-022",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-TRAN-121",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-TRAN-121"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-021"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-02",
+      "planned_end": "2026-12-04",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-023",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-SERV-122",
+      "location_id": "LOC-F2-HALL-A",
+      "asset_ids": [
+        "ASSET-APEX-SERV-122"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-024"
+      ],
+      "planned_start": "2026-12-03",
+      "planned_end": "2026-12-05",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-024",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-DIST-123",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-DIST-123"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-023"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-04",
+      "planned_end": "2026-12-06",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-025",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CHIL-124",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CHIL-124"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-026"
+      ],
+      "planned_start": "2026-12-05",
+      "planned_end": "2026-12-07",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-026",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-125",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-125"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-025"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-06",
+      "planned_end": "2026-12-08",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-027",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CENT-126",
+      "location_id": "LOC-F4-PUMP",
+      "asset_ids": [
+        "ASSET-APEX-CENT-126"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-028"
+      ],
+      "planned_start": "2026-12-07",
+      "planned_end": "2026-12-09",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-028",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-SWIT-127",
+      "location_id": "LOC-F3-SWGR",
+      "asset_ids": [
+        "ASSET-APEX-SWIT-127"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-027"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-08",
+      "planned_end": "2026-12-10",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-029",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-UPS-128",
+      "location_id": "LOC-F3-UPS",
+      "asset_ids": [
+        "ASSET-APEX-UPS-128"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-030"
+      ],
+      "planned_start": "2026-12-09",
+      "planned_end": "2026-12-11",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-030",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-TRAN-129",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-TRAN-129"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-029"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-10",
+      "planned_end": "2026-12-12",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-031",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CH-401",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CH-401"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-032"
+      ],
+      "planned_start": "2026-12-11",
+      "planned_end": "2026-12-13",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-032",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-301",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-301"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-031"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-12",
+      "planned_end": "2026-12-14",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-033",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CENT-102",
+      "location_id": "LOC-F4-PUMP",
+      "asset_ids": [
+        "ASSET-APEX-CENT-102"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-034"
+      ],
+      "planned_start": "2026-12-13",
+      "planned_end": "2026-12-15",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-034",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-SWIT-103",
+      "location_id": "LOC-F3-SWGR",
+      "asset_ids": [
+        "ASSET-APEX-SWIT-103"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-033"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-14",
+      "planned_end": "2026-12-16",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-035",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-UPS-104",
+      "location_id": "LOC-F3-UPS",
+      "asset_ids": [
+        "ASSET-APEX-UPS-104"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-036"
+      ],
+      "planned_start": "2026-12-15",
+      "planned_end": "2026-12-17",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-036",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-TRAN-105",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-TRAN-105"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-035"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-16",
+      "planned_end": "2026-12-18",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-037",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-SERV-106",
+      "location_id": "LOC-F2-HALL-A",
+      "asset_ids": [
+        "ASSET-APEX-SERV-106"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-038"
+      ],
+      "planned_start": "2026-12-17",
+      "planned_end": "2026-12-19",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-038",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-DIST-107",
+      "location_id": "LOC-F3-DIST",
+      "asset_ids": [
+        "ASSET-APEX-DIST-107"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-037"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-18",
+      "planned_end": "2026-12-20",
+      "status": "NOT_STARTED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-039",
+      "project_id": "PROJECT-APEX",
+      "name": "Rig & Set APEX-CHIL-108",
+      "location_id": "LOC-F4-PR-B",
+      "asset_ids": [
+        "ASSET-APEX-CHIL-108"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-APEX-040"
+      ],
+      "planned_start": "2026-12-19",
+      "planned_end": "2026-12-21",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-APEX-040",
+      "project_id": "PROJECT-APEX",
+      "name": "Commission & Terminate APEX-CRAH-109",
+      "location_id": "LOC-F2-COOL",
+      "asset_ids": [
+        "ASSET-APEX-CRAH-109"
+      ],
+      "predecessor_ids": [
+        "ACT-APEX-039"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-20",
+      "planned_end": "2026-12-22",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "evidence_registry": [
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CH-401",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CH-401",
+      "excerpt": "APEX-CH-401 | Chiller | SYNTH-CHX-1200 | PLANNED=LOC-F4-PR-B",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-001",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:1:PO-LINE-001",
+      "excerpt": "PO-LINE-001 expected_model=SYNTH-CHX-1200",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CRAH-301",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CRAH-301",
+      "excerpt": "APEX-CRAH-301 | CRAH | SYNTH-AHU-450 | PLANNED=LOC-F2-COOL",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-002",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:2:PO-LINE-002",
+      "excerpt": "PO-LINE-002 expected_model=SYNTH-AHU-450",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CENT-102",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CENT-102",
+      "excerpt": "APEX-CENT-102 | Centrifugal Pump | SYNTH-PMP-180 | PLANNED=LOC-F4-PUMP",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-003",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:3:PO-LINE-003",
+      "excerpt": "PO-LINE-003 expected_model=SYNTH-PMP-180",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SWIT-103",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SWIT-103",
+      "excerpt": "APEX-SWIT-103 | Switchgear | SYNTH-SWG-4000 | PLANNED=LOC-F3-SWGR",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-004",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:4:PO-LINE-004",
+      "excerpt": "PO-LINE-004 expected_model=SYNTH-SWG-4000",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-UPS-104",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-UPS-104",
+      "excerpt": "APEX-UPS-104 | UPS | SYNTH-UPS-750 | PLANNED=LOC-F3-UPS",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-005",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:5:PO-LINE-005",
+      "excerpt": "PO-LINE-005 expected_model=SYNTH-UPS-750",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-TRAN-105",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-TRAN-105",
+      "excerpt": "APEX-TRAN-105 | Transformer | SYNTH-TRF-2500 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-006",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:6:PO-LINE-006",
+      "excerpt": "PO-LINE-006 expected_model=SYNTH-TRF-2500",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SERV-106",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SERV-106",
+      "excerpt": "APEX-SERV-106 | Server Rack | SYNTH-RCK-42U | PLANNED=LOC-F2-HALL-A",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-007",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:7:PO-LINE-007",
+      "excerpt": "PO-LINE-007 expected_model=SYNTH-RCK-42U",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-DIST-107",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-DIST-107",
+      "excerpt": "APEX-DIST-107 | Distribution Cabinet | SYNTH-PDU-400 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-008",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:8:PO-LINE-008",
+      "excerpt": "PO-LINE-008 expected_model=SYNTH-PDU-400",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CHIL-108",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CHIL-108",
+      "excerpt": "APEX-CHIL-108 | Chiller | SYNTH-CHX-1200 | PLANNED=LOC-F4-PR-B",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-009",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:9:PO-LINE-009",
+      "excerpt": "PO-LINE-009 expected_model=SYNTH-CHX-1200",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CRAH-109",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CRAH-109",
+      "excerpt": "APEX-CRAH-109 | CRAH | SYNTH-AHU-450 | PLANNED=LOC-F2-COOL",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-010",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:10:PO-LINE-010",
+      "excerpt": "PO-LINE-010 expected_model=SYNTH-AHU-450",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CENT-110",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CENT-110",
+      "excerpt": "APEX-CENT-110 | Centrifugal Pump | SYNTH-PMP-180 | PLANNED=LOC-F4-PUMP",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-011",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:11:PO-LINE-011",
+      "excerpt": "PO-LINE-011 expected_model=SYNTH-PMP-180",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SWIT-111",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SWIT-111",
+      "excerpt": "APEX-SWIT-111 | Switchgear | SYNTH-SWG-4000 | PLANNED=LOC-F3-SWGR",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-012",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:12:PO-LINE-012",
+      "excerpt": "PO-LINE-012 expected_model=SYNTH-SWG-4000",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-UPS-112",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-UPS-112",
+      "excerpt": "APEX-UPS-112 | UPS | SYNTH-UPS-750 | PLANNED=LOC-F3-UPS",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-013",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:13:PO-LINE-013",
+      "excerpt": "PO-LINE-013 expected_model=SYNTH-UPS-750",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-TRAN-113",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-TRAN-113",
+      "excerpt": "APEX-TRAN-113 | Transformer | SYNTH-TRF-2500 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-014",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:14:PO-LINE-014",
+      "excerpt": "PO-LINE-014 expected_model=SYNTH-TRF-2500",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SERV-114",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SERV-114",
+      "excerpt": "APEX-SERV-114 | Server Rack | SYNTH-RCK-42U | PLANNED=LOC-F2-HALL-A",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-015",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:15:PO-LINE-015",
+      "excerpt": "PO-LINE-015 expected_model=SYNTH-RCK-42U",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-DIST-115",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-DIST-115",
+      "excerpt": "APEX-DIST-115 | Distribution Cabinet | SYNTH-PDU-400 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-016",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:16:PO-LINE-016",
+      "excerpt": "PO-LINE-016 expected_model=SYNTH-PDU-400",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CHIL-116",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CHIL-116",
+      "excerpt": "APEX-CHIL-116 | Chiller | SYNTH-CHX-1200 | PLANNED=LOC-F4-PR-B",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-017",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:17:PO-LINE-017",
+      "excerpt": "PO-LINE-017 expected_model=SYNTH-CHX-1200",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CRAH-117",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CRAH-117",
+      "excerpt": "APEX-CRAH-117 | CRAH | SYNTH-AHU-450 | PLANNED=LOC-F2-COOL",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-018",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:18:PO-LINE-018",
+      "excerpt": "PO-LINE-018 expected_model=SYNTH-AHU-450",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CENT-118",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CENT-118",
+      "excerpt": "APEX-CENT-118 | Centrifugal Pump | SYNTH-PMP-180 | PLANNED=LOC-F4-PUMP",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-019",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:19:PO-LINE-019",
+      "excerpt": "PO-LINE-019 expected_model=SYNTH-PMP-180",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SWIT-119",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SWIT-119",
+      "excerpt": "APEX-SWIT-119 | Switchgear | SYNTH-SWG-4000 | PLANNED=LOC-F3-SWGR",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-020",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:20:PO-LINE-020",
+      "excerpt": "PO-LINE-020 expected_model=SYNTH-SWG-4000",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-UPS-120",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-UPS-120",
+      "excerpt": "APEX-UPS-120 | UPS | SYNTH-UPS-750 | PLANNED=LOC-F3-UPS",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-021",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:21:PO-LINE-021",
+      "excerpt": "PO-LINE-021 expected_model=SYNTH-UPS-750",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-TRAN-121",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-TRAN-121",
+      "excerpt": "APEX-TRAN-121 | Transformer | SYNTH-TRF-2500 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-022",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:22:PO-LINE-022",
+      "excerpt": "PO-LINE-022 expected_model=SYNTH-TRF-2500",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SERV-122",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SERV-122",
+      "excerpt": "APEX-SERV-122 | Server Rack | SYNTH-RCK-42U | PLANNED=LOC-F2-HALL-A",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-023",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:23:PO-LINE-023",
+      "excerpt": "PO-LINE-023 expected_model=SYNTH-RCK-42U",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-DIST-123",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-DIST-123",
+      "excerpt": "APEX-DIST-123 | Distribution Cabinet | SYNTH-PDU-400 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-024",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:24:PO-LINE-024",
+      "excerpt": "PO-LINE-024 expected_model=SYNTH-PDU-400",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CHIL-124",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CHIL-124",
+      "excerpt": "APEX-CHIL-124 | Chiller | SYNTH-CHX-1200 | PLANNED=LOC-F4-PR-B",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-025",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:25:PO-LINE-025",
+      "excerpt": "PO-LINE-025 expected_model=SYNTH-CHX-1200",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CRAH-125",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CRAH-125",
+      "excerpt": "APEX-CRAH-125 | CRAH | SYNTH-AHU-450 | PLANNED=LOC-F2-COOL",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-026",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:26:PO-LINE-026",
+      "excerpt": "PO-LINE-026 expected_model=SYNTH-AHU-450",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-CENT-126",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-CENT-126",
+      "excerpt": "APEX-CENT-126 | Centrifugal Pump | SYNTH-PMP-180 | PLANNED=LOC-F4-PUMP",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-027",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:27:PO-LINE-027",
+      "excerpt": "PO-LINE-027 expected_model=SYNTH-PMP-180",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-SWIT-127",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-SWIT-127",
+      "excerpt": "APEX-SWIT-127 | Switchgear | SYNTH-SWG-4000 | PLANNED=LOC-F3-SWGR",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-028",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:28:PO-LINE-028",
+      "excerpt": "PO-LINE-028 expected_model=SYNTH-SWG-4000",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-UPS-128",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-UPS-128",
+      "excerpt": "APEX-UPS-128 | UPS | SYNTH-UPS-750 | PLANNED=LOC-F3-UPS",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-029",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:29:PO-LINE-029",
+      "excerpt": "PO-LINE-029 expected_model=SYNTH-UPS-750",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ASSET-APEX-TRAN-129",
+      "document_id": "DOC-MECH-004",
+      "document_type": "installation_plan",
+      "relative_path": "documents/installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-APEX-TRAN-129",
+      "excerpt": "APEX-TRAN-129 | Transformer | SYNTH-TRF-2500 | PLANNED=LOC-F3-DIST",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:e31e5ed15060f4ad9eed8ce6aed411ad8f8257d3b22910992851127ed42ae9fe",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-PO-PO-LINE-030",
+      "document_id": "DOC-PO-001",
+      "document_type": "purchase_order_csv",
+      "relative_path": "documents/purchase_orders.csv",
+      "page_number": null,
+      "record_key": "row:30:PO-LINE-030",
+      "excerpt": "PO-LINE-030 expected_model=SYNTH-TRF-2500",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:2c597b4968caf125256626045c6a720ace7ab79ff49fa03ca052262c308738bd",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-001",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:1:DEL-2026-001",
+      "excerpt": "DEL-2026-001 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-002",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:2:DEL-2026-002",
+      "excerpt": "DEL-2026-002 qty=1 loc=LOC-F2-COOL",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-02T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-003",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:3:DEL-2026-003",
+      "excerpt": "DEL-2026-003 qty=1 loc=LOC-F4-PUMP",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-03T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-004",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:4:DEL-2026-004",
+      "excerpt": "DEL-2026-004 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-04T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-005",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:5:DEL-2026-005",
+      "excerpt": "DEL-2026-005 qty=1 loc=LOC-F3-UPS",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-05T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-006",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:6:DEL-2026-006",
+      "excerpt": "DEL-2026-006 qty=1 loc=LOC-F3-DIST",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-06T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-007",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:7:DEL-2026-007",
+      "excerpt": "DEL-2026-007 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-07T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-008",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:8:DEL-2026-008",
+      "excerpt": "DEL-2026-008 qty=1 loc=LOC-F3-DIST",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-08T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-009",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:9:DEL-2026-009",
+      "excerpt": "DEL-2026-009 qty=1 loc=LOC-F4-PR-B",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-09T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-010",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:10:DEL-2026-010",
+      "excerpt": "DEL-2026-010 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-10T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-011",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:11:DEL-2026-011",
+      "excerpt": "DEL-2026-011 qty=1 loc=LOC-F4-PUMP",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-11T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-012",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:12:DEL-2026-012",
+      "excerpt": "DEL-2026-012 qty=1 loc=LOC-F3-SWGR",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-12T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-013",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:13:DEL-2026-013",
+      "excerpt": "DEL-2026-013 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-13T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-014",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:14:DEL-2026-014",
+      "excerpt": "DEL-2026-014 qty=1 loc=LOC-F3-DIST",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-14T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-015",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:15:DEL-2026-015",
+      "excerpt": "DEL-2026-015 qty=0 loc=LOC-F2-HALL-A",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-15T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-016",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:16:DEL-2026-016",
+      "excerpt": "DEL-2026-016 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-16T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-017",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:17:DEL-2026-017",
+      "excerpt": "DEL-2026-017 qty=1 loc=LOC-F4-PR-B",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-17T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-018",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:18:DEL-2026-018",
+      "excerpt": "DEL-2026-018 qty=1 loc=LOC-F2-COOL",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-18T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-019",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:19:DEL-2026-019",
+      "excerpt": "DEL-2026-019 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-19T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-020",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:20:DEL-2026-020",
+      "excerpt": "DEL-2026-020 qty=1 loc=LOC-F1-STAGE",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-20T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-021",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:21:DEL-2026-021",
+      "excerpt": "DEL-2026-021 qty=1 loc=LOC-F1-STAGE",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-21T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-022",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:22:DEL-2026-022",
+      "excerpt": "DEL-2026-022 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-22T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-023",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:23:DEL-2026-023",
+      "excerpt": "DEL-2026-023 qty=1 loc=LOC-F1-STAGE",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-23T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-024",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:24:DEL-2026-024",
+      "excerpt": "DEL-2026-024 qty=1 loc=LOC-F1-STAGE",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-24T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-025",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:25:DEL-2026-025",
+      "excerpt": "DEL-2026-025 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-25T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-026",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:26:DEL-2026-026",
+      "excerpt": "DEL-2026-026 qty=1 loc=LOC-F1-STOR",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-26T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-027",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:27:DEL-2026-027",
+      "excerpt": "DEL-2026-027 qty=1 loc=LOC-F1-STOR",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-27T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-028",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:28:DEL-2026-028",
+      "excerpt": "DEL-2026-028 qty=1 loc=LOC-F1-RECV",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-28T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-029",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:29:DEL-2026-029",
+      "excerpt": "DEL-2026-029 qty=1 loc=LOC-F1-STOR",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-29T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-DEL-DEL-2026-030",
+      "document_id": "DOC-DEL-001",
+      "document_type": "delivery_csv",
+      "relative_path": "documents/deliveries.csv",
+      "page_number": null,
+      "record_key": "row:30:DEL-2026-030",
+      "excerpt": "DEL-2026-030 qty=1 loc=LOC-F1-STOR",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-30T08:30:00+00:00",
+      "content_hash": "sha256:7af240d2fe8c0f45d33cef54b1c42d7c37000dec14207a97ed5727dda59c1197",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-RIG-CH401",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:1:ACT-RIG-CH401",
+      "excerpt": "ACT-RIG-CH401 | Rig & Set APEX-CH-401 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-ELEC-CH401",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:2:ACT-ELEC-CH401",
+      "excerpt": "ACT-ELEC-CH401 | Commission & Terminate APEX-CRAH-301 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-003",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:3:ACT-APEX-003",
+      "excerpt": "ACT-APEX-003 | Rig & Set APEX-CENT-102 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-004",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:4:ACT-APEX-004",
+      "excerpt": "ACT-APEX-004 | Commission & Terminate APEX-SWIT-103 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-005",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:5:ACT-APEX-005",
+      "excerpt": "ACT-APEX-005 | Rig & Set APEX-UPS-104 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-006",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:6:ACT-APEX-006",
+      "excerpt": "ACT-APEX-006 | Commission & Terminate APEX-TRAN-105 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-007",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:7:ACT-APEX-007",
+      "excerpt": "ACT-APEX-007 | Rig & Set APEX-SERV-106 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-008",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:8:ACT-APEX-008",
+      "excerpt": "ACT-APEX-008 | Commission & Terminate APEX-DIST-107 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-009",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:9:ACT-APEX-009",
+      "excerpt": "ACT-APEX-009 | Rig & Set APEX-CHIL-108 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-010",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:10:ACT-APEX-010",
+      "excerpt": "ACT-APEX-010 | Commission & Terminate APEX-CRAH-109 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-011",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:11:ACT-APEX-011",
+      "excerpt": "ACT-APEX-011 | Rig & Set APEX-CENT-110 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-012",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:12:ACT-APEX-012",
+      "excerpt": "ACT-APEX-012 | Commission & Terminate APEX-SWIT-111 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-013",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:13:ACT-APEX-013",
+      "excerpt": "ACT-APEX-013 | Rig & Set APEX-UPS-112 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-014",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:14:ACT-APEX-014",
+      "excerpt": "ACT-APEX-014 | Commission & Terminate APEX-TRAN-113 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-015",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:15:ACT-APEX-015",
+      "excerpt": "ACT-APEX-015 | Rig & Set APEX-SERV-114 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-016",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:16:ACT-APEX-016",
+      "excerpt": "ACT-APEX-016 | Commission & Terminate APEX-DIST-115 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-017",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:17:ACT-APEX-017",
+      "excerpt": "ACT-APEX-017 | Rig & Set APEX-CHIL-116 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-018",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:18:ACT-APEX-018",
+      "excerpt": "ACT-APEX-018 | Commission & Terminate APEX-CRAH-117 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-019",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:19:ACT-APEX-019",
+      "excerpt": "ACT-APEX-019 | Rig & Set APEX-CENT-118 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-020",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:20:ACT-APEX-020",
+      "excerpt": "ACT-APEX-020 | Commission & Terminate APEX-SWIT-119 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-021",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:21:ACT-APEX-021",
+      "excerpt": "ACT-APEX-021 | Rig & Set APEX-UPS-120 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-022",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:22:ACT-APEX-022",
+      "excerpt": "ACT-APEX-022 | Commission & Terminate APEX-TRAN-121 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-023",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:23:ACT-APEX-023",
+      "excerpt": "ACT-APEX-023 | Rig & Set APEX-SERV-122 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-024",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:24:ACT-APEX-024",
+      "excerpt": "ACT-APEX-024 | Commission & Terminate APEX-DIST-123 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-025",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:25:ACT-APEX-025",
+      "excerpt": "ACT-APEX-025 | Rig & Set APEX-CHIL-124 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-026",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:26:ACT-APEX-026",
+      "excerpt": "ACT-APEX-026 | Commission & Terminate APEX-CRAH-125 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-027",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:27:ACT-APEX-027",
+      "excerpt": "ACT-APEX-027 | Rig & Set APEX-CENT-126 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-028",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:28:ACT-APEX-028",
+      "excerpt": "ACT-APEX-028 | Commission & Terminate APEX-SWIT-127 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-029",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:29:ACT-APEX-029",
+      "excerpt": "ACT-APEX-029 | Rig & Set APEX-UPS-128 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-030",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:30:ACT-APEX-030",
+      "excerpt": "ACT-APEX-030 | Commission & Terminate APEX-TRAN-129 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-031",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:31:ACT-APEX-031",
+      "excerpt": "ACT-APEX-031 | Rig & Set APEX-CH-401 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-032",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:32:ACT-APEX-032",
+      "excerpt": "ACT-APEX-032 | Commission & Terminate APEX-CRAH-301 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-033",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:33:ACT-APEX-033",
+      "excerpt": "ACT-APEX-033 | Rig & Set APEX-CENT-102 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-034",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:34:ACT-APEX-034",
+      "excerpt": "ACT-APEX-034 | Commission & Terminate APEX-SWIT-103 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-035",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:35:ACT-APEX-035",
+      "excerpt": "ACT-APEX-035 | Rig & Set APEX-UPS-104 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-036",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:36:ACT-APEX-036",
+      "excerpt": "ACT-APEX-036 | Commission & Terminate APEX-TRAN-105 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-037",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:37:ACT-APEX-037",
+      "excerpt": "ACT-APEX-037 | Rig & Set APEX-SERV-106 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-038",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:38:ACT-APEX-038",
+      "excerpt": "ACT-APEX-038 | Commission & Terminate APEX-DIST-107 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-039",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:39:ACT-APEX-039",
+      "excerpt": "ACT-APEX-039 | Rig & Set APEX-CHIL-108 | status=READY_FOR_VERIFICATION",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-ACT-ACT-APEX-040",
+      "document_id": "DOC-SCHED-001",
+      "document_type": "schedule_csv",
+      "relative_path": "documents/schedule_activities.csv",
+      "page_number": null,
+      "record_key": "row:40:ACT-APEX-040",
+      "excerpt": "ACT-APEX-040 | Commission & Terminate APEX-CRAH-109 | status=NOT_STARTED",
+      "document_revision": "Rev A",
+      "timestamp": "2026-11-01T00:00:00Z",
+      "content_hash": "sha256:9325fb49a7415863d273bd55726dfef00aa6a9c87af244b2720e5fcc6296f58a",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-CH-REV-B",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-CH-REV-B",
+      "excerpt": "SPEC-CH-REV-B | Rev B | Synthetic Chiller Specification #1",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-01T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-CRAH-REV-A",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-CRAH-REV-A",
+      "excerpt": "SPEC-CRAH-REV-A | Rev A | Synthetic CRAH Specification #2",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-02T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-03",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-03",
+      "excerpt": "SPEC-APEX-03 | Rev C | Synthetic Centrifugal Pump Specification #3",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-03T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-04",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-04",
+      "excerpt": "SPEC-APEX-04 | Rev B | Synthetic Switchgear Specification #4",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-04T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-05",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-05",
+      "excerpt": "SPEC-APEX-05 | Rev A | Synthetic UPS Specification #5",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-05T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-06",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-06",
+      "excerpt": "SPEC-APEX-06 | Rev C | Synthetic Transformer Specification #6",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-06T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-07",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-07",
+      "excerpt": "SPEC-APEX-07 | Rev B | Synthetic Server Rack Specification #7",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-07T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-08",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-08",
+      "excerpt": "SPEC-APEX-08 | Rev A | Synthetic Distribution Cabinet Specification #8",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-08T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-09",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-09",
+      "excerpt": "SPEC-APEX-09 | Rev C | Synthetic Chiller Specification #9",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-09T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-10",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-10",
+      "excerpt": "SPEC-APEX-10 | Rev B | Synthetic CRAH Specification #10",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-10T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-11",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-11",
+      "excerpt": "SPEC-APEX-11 | Rev A | Synthetic Centrifugal Pump Specification #11",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-11T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-12",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-12",
+      "excerpt": "SPEC-APEX-12 | Rev C | Synthetic Switchgear Specification #12",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-12T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-13",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-13",
+      "excerpt": "SPEC-APEX-13 | Rev B | Synthetic UPS Specification #13",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-13T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-14",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-14",
+      "excerpt": "SPEC-APEX-14 | Rev A | Synthetic Transformer Specification #14",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-14T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-15",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-15",
+      "excerpt": "SPEC-APEX-15 | Rev C | Synthetic Server Rack Specification #15",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-15T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-16",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-16",
+      "excerpt": "SPEC-APEX-16 | Rev B | Synthetic Distribution Cabinet Specification #16",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-16T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-17",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-17",
+      "excerpt": "SPEC-APEX-17 | Rev A | Synthetic Chiller Specification #17",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-17T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-18",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-18",
+      "excerpt": "SPEC-APEX-18 | Rev C | Synthetic CRAH Specification #18",
+      "document_revision": "Rev C",
+      "timestamp": "2026-10-18T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-19",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-19",
+      "excerpt": "SPEC-APEX-19 | Rev B | Synthetic Centrifugal Pump Specification #19",
+      "document_revision": "Rev B",
+      "timestamp": "2026-10-19T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-SPEC-SPEC-APEX-20",
+      "document_id": "DOC-SPEC-002",
+      "document_type": "specification",
+      "relative_path": "documents/equipment_specifications.pdf",
+      "page_number": 1,
+      "record_key": "SPEC-APEX-20",
+      "excerpt": "SPEC-APEX-20 | Rev A | Synthetic Switchgear Specification #20",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-20T00:00:00Z",
+      "content_hash": "sha256:002297fcf431be0b51d0fcf1ed5b99e02498594e729d05cee55c9ba046ca44d5",
+      "classification": "synthetic"
+    }
+  ]
+}

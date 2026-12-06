@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+backend/.venv
+apps/web/node_modules
+apps/web/dist
+apps/web/test-results
+apps/web/playwright-report
+**/__pycache__
+**/*.pyc
+*.db
+*.sqlite
+data/evidence
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "instructions": "Teammate Holdout Procedure: Create scenarios using unseen physical photos or new synthetic records without sharing expected_inspection_status with the implementation agent.",
+  "scenario_template": {
+    "scenario_id": "SCEN-HOLDOUT-01",
+    "split": "teammate_holdout",
+    "category": "custom_or_25_categories",
+    "difficulty": "medium",
+    "project_id": "PROJECT-APEX",
+    "input_observations": {
+      "asset_tag_hint": null,
+      "location_marker": "QR-APEX-F4-PRB",
+      "observation_ref": "path/to/unseen_photo.jpg",
+      "notes": "Describe site observation"
+    },
+    "expected_inspection_status": "VERIFIED_AGAINST_RECORDS | MISMATCH_DETECTED | NEEDS_MORE_EVIDENCE | HUMAN_REVIEW_REQUIRED",
+    "expected_findings_categories": [],
+    "expected_evidence_sources": [],
+    "expected_human_review_required": true,
+    "expected_evidence_request": false
+  }
+}

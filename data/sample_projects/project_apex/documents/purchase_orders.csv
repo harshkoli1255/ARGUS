@@ -1,0 +1,51 @@
+line_id,po_id,item_description,expected_model_number,ordered_quantity,unit
+PO-LINE-001,PO-SYNTH-001,Synthetic Chiller Unit (Line 1),SYNTH-CHX-1200,1,each
+PO-LINE-002,PO-SYNTH-001,Synthetic CRAH Unit (Line 2),SYNTH-AHU-450,1,each
+PO-LINE-003,PO-SYNTH-001,Synthetic Centrifugal Pump Unit (Line 3),SYNTH-PMP-180,1,each
+PO-LINE-004,PO-SYNTH-001,Synthetic Switchgear Unit (Line 4),SYNTH-SWG-4000,1,each
+PO-LINE-005,PO-SYNTH-001,Synthetic UPS Unit (Line 5),SYNTH-UPS-750,1,each
+PO-LINE-006,PO-SYNTH-002,Synthetic Transformer Unit (Line 6),SYNTH-TRF-2500,1,each
+PO-LINE-007,PO-SYNTH-002,Synthetic Server Rack Unit (Line 7),SYNTH-RCK-42U,1,each
+PO-LINE-008,PO-SYNTH-002,Synthetic Distribution Cabinet Unit (Line 8),SYNTH-PDU-400,1,each
+PO-LINE-009,PO-SYNTH-002,Synthetic Chiller Unit (Line 9),SYNTH-CHX-1200,1,each
+PO-LINE-010,PO-SYNTH-002,Synthetic CRAH Unit (Line 10),SYNTH-AHU-450,1,each
+PO-LINE-011,PO-SYNTH-003,Synthetic Centrifugal Pump Unit (Line 11),SYNTH-PMP-180,1,each
+PO-LINE-012,PO-SYNTH-003,Synthetic Switchgear Unit (Line 12),SYNTH-SWG-4000,1,each
+PO-LINE-013,PO-SYNTH-003,Synthetic UPS Unit (Line 13),SYNTH-UPS-750,1,each
+PO-LINE-014,PO-SYNTH-003,Synthetic Transformer Unit (Line 14),SYNTH-TRF-2500,1,each
+PO-LINE-015,PO-SYNTH-003,Synthetic Server Rack Unit (Line 15),SYNTH-RCK-42U,1,each
+PO-LINE-016,PO-SYNTH-004,Synthetic Distribution Cabinet Unit (Line 16),SYNTH-PDU-400,1,each
+PO-LINE-017,PO-SYNTH-004,Synthetic Chiller Unit (Line 17),SYNTH-CHX-1200,1,each
+PO-LINE-018,PO-SYNTH-004,Synthetic CRAH Unit (Line 18),SYNTH-AHU-450,1,each
+PO-LINE-019,PO-SYNTH-004,Synthetic Centrifugal Pump Unit (Line 19),SYNTH-PMP-180,1,each
+PO-LINE-020,PO-SYNTH-004,Synthetic Switchgear Unit (Line 20),SYNTH-SWG-4000,1,each
+PO-LINE-021,PO-SYNTH-005,Synthetic UPS Unit (Line 21),SYNTH-UPS-750,1,each
+PO-LINE-022,PO-SYNTH-005,Synthetic Transformer Unit (Line 22),SYNTH-TRF-2500,1,each
+PO-LINE-023,PO-SYNTH-005,Synthetic Server Rack Unit (Line 23),SYNTH-RCK-42U,1,each
+PO-LINE-024,PO-SYNTH-005,Synthetic Distribution Cabinet Unit (Line 24),SYNTH-PDU-400,1,each
+PO-LINE-025,PO-SYNTH-005,Synthetic Chiller Unit (Line 25),SYNTH-CHX-1200,1,each
+PO-LINE-026,PO-SYNTH-006,Synthetic CRAH Unit (Line 26),SYNTH-AHU-450,1,each
+PO-LINE-027,PO-SYNTH-006,Synthetic Centrifugal Pump Unit (Line 27),SYNTH-PMP-180,1,each
+PO-LINE-028,PO-SYNTH-006,Synthetic Switchgear Unit (Line 28),SYNTH-SWG-4000,1,each
+PO-LINE-029,PO-SYNTH-006,Synthetic UPS Unit (Line 29),SYNTH-UPS-750,1,each
+PO-LINE-030,PO-SYNTH-006,Synthetic Transformer Unit (Line 30),SYNTH-TRF-2500,1,each
+PO-LINE-031,PO-SYNTH-007,Synthetic Server Rack Unit (Line 31),SYNTH-RCK-42U,1,each
+PO-LINE-032,PO-SYNTH-007,Synthetic Distribution Cabinet Unit (Line 32),SYNTH-PDU-400,1,each
+PO-LINE-033,PO-SYNTH-007,Synthetic Chiller Unit (Line 33),SYNTH-CHX-1200,1,each
+PO-LINE-034,PO-SYNTH-007,Synthetic CRAH Unit (Line 34),SYNTH-AHU-450,1,each
+PO-LINE-035,PO-SYNTH-007,Synthetic Centrifugal Pump Unit (Line 35),SYNTH-PMP-180,1,each
+PO-LINE-036,PO-SYNTH-008,Synthetic Switchgear Unit (Line 36),SYNTH-SWG-4000,1,each
+PO-LINE-037,PO-SYNTH-008,Synthetic UPS Unit (Line 37),SYNTH-UPS-750,1,each
+PO-LINE-038,PO-SYNTH-008,Synthetic Transformer Unit (Line 38),SYNTH-TRF-2500,1,each
+PO-LINE-039,PO-SYNTH-008,Synthetic Server Rack Unit (Line 39),SYNTH-RCK-42U,1,each
+PO-LINE-040,PO-SYNTH-008,Synthetic Distribution Cabinet Unit (Line 40),SYNTH-PDU-400,1,each
+PO-LINE-041,PO-SYNTH-009,Synthetic Chiller Unit (Line 41),SYNTH-CHX-1200,1,each
+PO-LINE-042,PO-SYNTH-009,Synthetic CRAH Unit (Line 42),SYNTH-AHU-450,1,each
+PO-LINE-043,PO-SYNTH-009,Synthetic Centrifugal Pump Unit (Line 43),SYNTH-PMP-180,1,each
+PO-LINE-044,PO-SYNTH-009,Synthetic Switchgear Unit (Line 44),SYNTH-SWG-4000,1,each
+PO-LINE-045,PO-SYNTH-009,Synthetic UPS Unit (Line 45),SYNTH-UPS-750,1,each
+PO-LINE-046,PO-SYNTH-010,Synthetic Transformer Unit (Line 46),SYNTH-TRF-2500,1,each
+PO-LINE-047,PO-SYNTH-010,Synthetic Server Rack Unit (Line 47),SYNTH-RCK-42U,1,each
+PO-LINE-048,PO-SYNTH-010,Synthetic Distribution Cabinet Unit (Line 48),SYNTH-PDU-400,1,each
+PO-LINE-049,PO-SYNTH-010,Synthetic Chiller Unit (Line 49),SYNTH-CHX-1200,1,each
+PO-LINE-050,PO-SYNTH-010,Synthetic CRAH Unit (Line 50),SYNTH-AHU-450,1,each

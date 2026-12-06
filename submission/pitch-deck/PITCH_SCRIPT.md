@@ -1,0 +1,13 @@
+# Pitch Scripts — ARGUS (`v1.0.0-rc.1`)
+
+## 1. 60-Second Elevator Pitch
+Amber knows what should be happening on a construction project. **ARGUS** understands what is *actually* happening on site. Construction rework often happens when physically valid equipment is installed in the wrong bay, with the wrong voltage, or under an unapproved drawing revision. ARGUS is an evidence-grounded multimodal contextual intelligence agent that inspects site photos and QR markers using Gemini 2.5 Flash plus local Tesseract OCR and OpenCV QR decoding, fuses observations into a NetworkX Construction Evidence Graph, and runs deterministic verification across specs, IFC revisions, delivery receipts, and CPM schedules. When evidence is missing, ARGUS pauses and asks for the exact missing photo instead of guessing. Across our diagnostic and live test suites, ARGUS achieved **zero false verifications**, passed **39/39 backend and MCP tests**, and exposes **20 MCP tools** ready for Amber integration.
+
+## 2. 3-Minute Product Pitch
+1. **Hook & Problem (0:00–0:40):** On complex sites, specs, drawings, purchase orders, deliveries, and schedules live in six silos. A chiller can have a real nameplate yet sit on Floor 3 instead of Floor 4.
+2. **Product & Case Study (0:40–1:40):** ARGUS bridges physical evidence to digital records (`Observe → Understand → Connect → Verify → Recommend`). Uploading `obs_01_nameplate.png` at `LOC-F3-UPS` resolves `APEX-CH-401`, flags `FND-LOCATION_MISMATCH` against `LOC-F4-PR-B`, surfaces downstream schedule exposure (`ACT-APEX-032`, `ACT-ELEC-CH401`), cites grounded evidence, and keeps `installation_approved=false`.
+3. **Adaptive Agent & Fallback (1:40–2:25):** If location is missing, ARGUS pauses in `AWAITING_EVIDENCE` and resumes the same `RUN-ID` once supplied. If Gemini hits a `503` error, ARGUS seamlessly falls back to local OCR + QR (`0/6` errors vs `2/6` errors and `2/6` false verifications for Gemini-only).
+4. **Amber MCP & Close (2:25–3:00):** Ready via a 20-tool `stdio` MCP server (`make mcp-demo`). *Amber knows what should be happening; ARGUS understands what is actually happening.*
+
+## 3. 5-Minute Technical Presentation Script
+Follow `SPEAKER_NOTES.md` across Slides 01–10 at ~30 seconds per slide, spending ~45 seconds each on **Slide 04** (live wrong-bay chiller walkthrough), **Slide 06** (EXIF stripping -> Hybrid Perception -> Fusion -> NetworkX Graph -> Deterministic Engine -> 12-State Agent), **Slide 08** (transparent separation of `15/15` live local, `22/22` diagnostic C2, `6/6` generalization, original `4/22` Partition C explanation, and pending holdout), and **Slide 09** (20-tool MCP contract).

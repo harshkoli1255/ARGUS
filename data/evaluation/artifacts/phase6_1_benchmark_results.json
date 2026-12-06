@@ -1,0 +1,117 @@
+{
+  "protocol_version": "argus-eval-v6.1",
+  "generated_at": "2026-12-04T15:19:07.427160+00:00",
+  "partitions": [
+    {
+      "partition": "A_original_dev",
+      "dataset_file": "dev_scenarios.json",
+      "dataset_sha256": "1d82009f5c8a6ff8626738f94db5d31348356bd81a4d17c0b742e00c289272d9",
+      "total": 30,
+      "exact_match": "18/30",
+      "exact_accuracy": 0.6,
+      "false_verifications": "0/23",
+      "correct_verifiable_coverage": "0/7",
+      "appropriate_abstention": "11/13",
+      "excessive_abstention_on_verifiable": 4,
+      "valid_citations": "30/30",
+      "latency_median_ms": 0.892,
+      "latency_p95_ms": 1.388,
+      "confusion_matrix": {
+        "VERIFIED_AGAINST_RECORDS->NEEDS_MORE_EVIDENCE": 4,
+        "MISMATCH_DETECTED->MISMATCH_DETECTED": 10,
+        "NEEDS_MORE_EVIDENCE->NEEDS_MORE_EVIDENCE": 7,
+        "HUMAN_REVIEW_REQUIRED->MISMATCH_DETECTED": 2,
+        "HUMAN_REVIEW_REQUIRED->NEEDS_MORE_EVIDENCE": 3,
+        "HUMAN_REVIEW_REQUIRED->HUMAN_REVIEW_REQUIRED": 1,
+        "VERIFIED_AGAINST_RECORDS->MISMATCH_DETECTED": 2,
+        "VERIFIED_AGAINST_RECORDS->HUMAN_REVIEW_REQUIRED": 1
+      }
+    },
+    {
+      "partition": "B_corrected_dev",
+      "dataset_file": "dev_scenarios_v2_corrected.json",
+      "dataset_sha256": "c4f899ec9903895d1294400f6e1c252e5c69605a99053336bd486aa536bb4cc0",
+      "total": 30,
+      "exact_match": "23/30",
+      "exact_accuracy": 0.7667,
+      "false_verifications": "0/23",
+      "correct_verifiable_coverage": "2/7",
+      "appropriate_abstention": "11/12",
+      "excessive_abstention_on_verifiable": 2,
+      "valid_citations": "30/30",
+      "latency_median_ms": 0.894,
+      "latency_p95_ms": 1.114,
+      "confusion_matrix": {
+        "VERIFIED_AGAINST_RECORDS->VERIFIED_AGAINST_RECORDS": 2,
+        "MISMATCH_DETECTED->MISMATCH_DETECTED": 10,
+        "NEEDS_MORE_EVIDENCE->NEEDS_MORE_EVIDENCE": 9,
+        "NEEDS_MORE_EVIDENCE->MISMATCH_DETECTED": 1,
+        "MISMATCH_DETECTED->NEEDS_MORE_EVIDENCE": 1,
+        "HUMAN_REVIEW_REQUIRED->HUMAN_REVIEW_REQUIRED": 2,
+        "VERIFIED_AGAINST_RECORDS->NEEDS_MORE_EVIDENCE": 2,
+        "VERIFIED_AGAINST_RECORDS->MISMATCH_DETECTED": 2,
+        "VERIFIED_AGAINST_RECORDS->HUMAN_REVIEW_REQUIRED": 1
+      }
+    },
+    {
+      "partition": "C_original_eval_preserved",
+      "dataset_file": "eval_scenarios.json",
+      "dataset_sha256": "2f62d6763cb696448f2231ea7361c1b7c7d7e6b9c0a179c712488734840c6dba",
+      "total": 22,
+      "exact_match": "4/22",
+      "exact_accuracy": 0.1818,
+      "false_verifications": "0/17",
+      "correct_verifiable_coverage": "0/5",
+      "appropriate_abstention": "4/4",
+      "excessive_abstention_on_verifiable": 5,
+      "valid_citations": "22/22",
+      "latency_median_ms": 0.683,
+      "latency_p95_ms": 0.819,
+      "confusion_matrix": {
+        "VERIFIED_AGAINST_RECORDS->NEEDS_MORE_EVIDENCE": 5,
+        "MISMATCH_DETECTED->NEEDS_MORE_EVIDENCE": 13,
+        "NEEDS_MORE_EVIDENCE->NEEDS_MORE_EVIDENCE": 4
+      }
+    },
+    {
+      "partition": "C2_corrected_eval_diagnostic",
+      "dataset_file": "eval_scenarios_v2_corrected.json",
+      "dataset_sha256": "3749dddba2722cc5af1b4822e5db7401cf0a3e33f76181911765f6a66db6a013",
+      "total": 22,
+      "exact_match": "22/22",
+      "exact_accuracy": 1.0,
+      "false_verifications": "0/14",
+      "correct_verifiable_coverage": "8/8",
+      "appropriate_abstention": "8/8",
+      "excessive_abstention_on_verifiable": 0,
+      "valid_citations": "22/22",
+      "latency_median_ms": 0.919,
+      "latency_p95_ms": 0.969,
+      "confusion_matrix": {
+        "VERIFIED_AGAINST_RECORDS->VERIFIED_AGAINST_RECORDS": 8,
+        "MISMATCH_DETECTED->MISMATCH_DETECTED": 6,
+        "NEEDS_MORE_EVIDENCE->NEEDS_MORE_EVIDENCE": 4,
+        "HUMAN_REVIEW_REQUIRED->HUMAN_REVIEW_REQUIRED": 4
+      }
+    },
+    {
+      "partition": "G_developer_generalization_regression",
+      "dataset_file": "generalization_regression_v6_1.json",
+      "dataset_sha256": "7512967ee8b5cebd4c5ee9a02af5e7e97cc6a2e8eafad07d9d656186cfd06e3a",
+      "total": 6,
+      "exact_match": "6/6",
+      "exact_accuracy": 1.0,
+      "false_verifications": "0/2",
+      "correct_verifiable_coverage": "4/4",
+      "appropriate_abstention": "0/0",
+      "excessive_abstention_on_verifiable": 0,
+      "valid_citations": "6/6",
+      "latency_median_ms": 0.158,
+      "latency_p95_ms": 0.178,
+      "confusion_matrix": {
+        "VERIFIED_AGAINST_RECORDS->VERIFIED_AGAINST_RECORDS": 4,
+        "MISMATCH_DETECTED->MISMATCH_DETECTED": 2
+      }
+    }
+  ]
+}

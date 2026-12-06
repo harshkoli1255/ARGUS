@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "schema_version": "1.0.0",
+    "project_id": "PROJECT-MERIDIAN",
+    "name": "Project MERIDIAN \u2014 Synthetic Regional Hospital Wing",
+    "facility_type": "Critical Healthcare Facility (Synthetic)",
+    "location_summary": "Synthetic Meridian Campus, Floors 1-2",
+    "is_synthetic": true,
+    "provenance_note": "SYNTHETIC DATA NOTICE: All identifiers, vendors, specifications, and schedules in this document are 100% fictional and created solely for ARGUS development and evaluation."
+  },
+  "locations": [
+    {
+      "schema_version": "1.0.0",
+      "location_id": "MER-F1-RECV",
+      "project_id": "PROJECT-MERIDIAN",
+      "building": "Wing B",
+      "floor": "Floor 1",
+      "room": "Loading Dock",
+      "zone": "Receiving",
+      "marker_code": "QR-MER-F1-RECV",
+      "location_type": "receiving",
+      "parent_location_id": "MER-F1",
+      "adjacent_location_ids": [
+        "MER-F1-MECH"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "location_id": "MER-F1-MECH",
+      "project_id": "PROJECT-MERIDIAN",
+      "building": "Wing B",
+      "floor": "Floor 1",
+      "room": "Central Plant",
+      "zone": "Boiler & Pump Bay",
+      "marker_code": "QR-MER-F1-MECH",
+      "location_type": "installation_zone",
+      "parent_location_id": "MER-F1",
+      "adjacent_location_ids": [
+        "MER-F1-RECV"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "location_id": "MER-F2-ELEC",
+      "project_id": "PROJECT-MERIDIAN",
+      "building": "Wing B",
+      "floor": "Floor 2",
+      "room": "Essential Power Room",
+      "zone": "UPS & Transfer",
+      "marker_code": "QR-MER-F2-ELEC",
+      "location_type": "installation_zone",
+      "parent_location_id": "MER-F2",
+      "adjacent_location_ids": [
+        "MER-F2-AHU"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "location_id": "MER-F2-AHU",
+      "project_id": "PROJECT-MERIDIAN",
+      "building": "Wing B",
+      "floor": "Floor 2",
+      "room": "Air Handling Penthouse",
+      "zone": "Surgical HVAC",
+      "marker_code": "QR-MER-F2-AHU",
+      "location_type": "installation_zone",
+      "parent_location_id": "MER-F2",
+      "adjacent_location_ids": [
+        "MER-F2-ELEC"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-MER-PMP-01",
+      "project_id": "PROJECT-MERIDIAN",
+      "tag_number": "MER-PMP-01",
+      "name": "Synthetic Hospital Pump 01",
+      "category": "Centrifugal Pump",
+      "manufacturer": "Synthetic Healthcare MEP Ltd.",
+      "model_number": "SYNTH-HPMP-950",
+      "serial_number": "SN-MER-001",
+      "planned_location_id": "MER-F1-MECH",
+      "last_known_location_id": "MER-F1-MECH",
+      "spec_id": "SPEC-MER-PUMP",
+      "po_line_id": "MER-LINE-001",
+      "status": "DELIVERED_TO_ZONE",
+      "attributes": {
+        "flow_rate_gpm": 950,
+        "voltage_v": 480
+      },
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "asset_id": "ASSET-MER-UPS-01",
+      "project_id": "PROJECT-MERIDIAN",
+      "tag_number": "MER-UPS-01",
+      "name": "Synthetic Essential UPS 01",
+      "category": "UPS",
+      "manufacturer": "Synthetic Healthcare MEP Ltd.",
+      "model_number": "SYNTH-HUPS-500",
+      "serial_number": "SN-MER-002",
+      "planned_location_id": "MER-F2-ELEC",
+      "last_known_location_id": "MER-F1-RECV",
+      "spec_id": "SPEC-MER-UPS",
+      "po_line_id": "MER-LINE-002",
+      "status": "STAGED",
+      "attributes": {
+        "power_rating_kva": 500,
+        "voltage_v": 480
+      },
+      "is_synthetic": true
+    }
+  ],
+  "purchase_orders": [
+    {
+      "schema_version": "1.0.0",
+      "po_id": "PO-MER-001",
+      "project_id": "PROJECT-MERIDIAN",
+      "po_number": "SYNTH-MER-PO-001",
+      "vendor_name": "Synthetic Healthcare MEP Ltd.",
+      "issued_date": "2026-09-25",
+      "status": "DELIVERED",
+      "is_synthetic": true,
+      "lines": [
+        {
+          "schema_version": "1.0.0",
+          "line_id": "MER-LINE-001",
+          "po_id": "PO-MER-001",
+          "item_description": "Synthetic Hospital Pump",
+          "expected_model_number": "SYNTH-HPMP-950",
+          "ordered_quantity": 2,
+          "unit": "each"
+        },
+        {
+          "schema_version": "1.0.0",
+          "line_id": "MER-LINE-002",
+          "po_id": "PO-MER-001",
+          "item_description": "Synthetic Hospital UPS",
+          "expected_model_number": "SYNTH-HUPS-500",
+          "ordered_quantity": 2,
+          "unit": "each"
+        }
+      ]
+    }
+  ],
+  "specifications": [
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-MER-PUMP",
+      "project_id": "PROJECT-MERIDIAN",
+      "title": "Synthetic Medical Chilled Water Pump",
+      "revision": "Rev A",
+      "approved_date": "2026-10-10",
+      "is_synthetic": true,
+      "attributes": {
+        "flow_rate_gpm": 950,
+        "voltage_v": 480
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "spec_id": "SPEC-MER-UPS",
+      "project_id": "PROJECT-MERIDIAN",
+      "title": "Synthetic Essential Power UPS",
+      "revision": "Rev A",
+      "approved_date": "2026-10-12",
+      "is_synthetic": true,
+      "attributes": {
+        "power_rating_kva": 500,
+        "voltage_v": 480
+      }
+    }
+  ],
+  "documents": [
+    {
+      "schema_version": "1.0.0",
+      "document_id": "DOC-MER-001",
+      "project_id": "PROJECT-MERIDIAN",
+      "doc_number": "DWG-MER-001",
+      "title": "Meridian Installation Plan (Synthetic)",
+      "doc_type": "installation_plan",
+      "current_revision": "Rev A",
+      "is_synthetic": true,
+      "revisions": [
+        {
+          "schema_version": "1.0.0",
+          "revision": "Rev A",
+          "issued_date": "2026-10-10",
+          "status": "ISSUED_FOR_CONSTRUCTION",
+          "summary": "Initial Meridian plan",
+          "content_hash": "sha256:7cbaf240194b251964897836dd7191d41bc5d73c5ceb38dc99feab8aabe224e8"
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "schema_version": "1.0.0",
+      "delivery_id": "DEL-MER-001",
+      "project_id": "PROJECT-MERIDIAN",
+      "po_id": "PO-MER-001",
+      "po_line_id": "MER-LINE-001",
+      "received_quantity": 2,
+      "received_at": "2026-11-05T10:00:00Z",
+      "received_location_id": "MER-F1-MECH",
+      "condition_notes": "Synthetic delivery intact",
+      "is_synthetic": true
+    }
+  ],
+  "schedule_activities": [
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-MER-001",
+      "project_id": "PROJECT-MERIDIAN",
+      "name": "Set MER-PMP-01 in Central Plant",
+      "location_id": "MER-F1-MECH",
+      "asset_ids": [
+        "ASSET-MER-PMP-01"
+      ],
+      "predecessor_ids": [],
+      "successor_ids": [
+        "ACT-MER-002"
+      ],
+      "planned_start": "2026-12-10",
+      "planned_end": "2026-12-12",
+      "status": "READY_FOR_VERIFICATION"
+    },
+    {
+      "schema_version": "1.0.0",
+      "activity_id": "ACT-MER-002",
+      "project_id": "PROJECT-MERIDIAN",
+      "name": "Connect MER-UPS-01 Essential Feed",
+      "location_id": "MER-F2-ELEC",
+      "asset_ids": [
+        "ASSET-MER-UPS-01"
+      ],
+      "predecessor_ids": [
+        "ACT-MER-001"
+      ],
+      "successor_ids": [],
+      "planned_start": "2026-12-13",
+      "planned_end": "2026-12-15",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "evidence_registry": [
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-MER-MER-PMP-01",
+      "document_id": "DOC-MER-001",
+      "document_type": "installation_plan",
+      "relative_path": "documents/meridian_installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-MER-PMP-01",
+      "excerpt": "MER-PMP-01 | Centrifugal Pump | SYNTH-HPMP-950 | PLANNED=MER-F1-MECH",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-10T00:00:00Z",
+      "content_hash": "sha256:7cbaf240194b251964897836dd7191d41bc5d73c5ceb38dc99feab8aabe224e8",
+      "classification": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "source_id": "EV-MER-MER-UPS-01",
+      "document_id": "DOC-MER-001",
+      "document_type": "installation_plan",
+      "relative_path": "documents/meridian_installation_plan.pdf",
+      "page_number": 1,
+      "record_key": "ASSET-MER-UPS-01",
+      "excerpt": "MER-UPS-01 | UPS | SYNTH-HUPS-500 | PLANNED=MER-F2-ELEC",
+      "document_revision": "Rev A",
+      "timestamp": "2026-10-10T00:00:00Z",
+      "content_hash": "sha256:7cbaf240194b251964897836dd7191d41bc5d73c5ceb38dc99feab8aabe224e8",
+      "classification": "synthetic"
+    }
+  ]
+}
