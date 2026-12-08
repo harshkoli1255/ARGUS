@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, CheckCircle2, FileImage, RotateCcw, Upload, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Camera,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  FileImage,
+  Maximize2,
+  RotateCcw,
+  Upload,
+  X,
+} from "lucide-react";
 
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -127,8 +138,30 @@ export function EvidenceDropzone({
   maxFiles = DEFAULT_MAX_FILES,
 }: EvidenceDropzoneProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const dragDepthRef = useRef(0);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (previewIndex === null) return;
+    if (previewIndex >= files.length) {
+      setPreviewIndex(null);
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPreviewIndex(null);
+      } else if (e.key === "ArrowRight" && files.length > 1) {
+        setPreviewIndex((prev) => (prev === null ? null : (prev + 1) % files.length));
+      } else if (e.key === "ArrowLeft" && files.length > 1) {
+        setPreviewIndex((prev) =>
+          prev === null ? null : (prev - 1 + files.length) % files.length,
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewIndex, files.length]);
 
   useEffect(() => {
     const preventWindowDrop = (event: DragEvent) => {
@@ -314,11 +347,22 @@ export function EvidenceDropzone({
                 className="flex items-center gap-2.5 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-subtle)]/70 p-2"
               >
                 {previews[idx] ? (
-                  <img
-                    src={previews[idx]}
-                    alt={file.name}
-                    className="h-12 w-12 shrink-0 rounded-lg border border-[var(--argus-border)] object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setPreviewIndex(idx)}
+                    aria-label={`Preview ${file.name}`}
+                    title="Click to preview image"
+                    className="group/thumb relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[var(--argus-border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  >
+                    <img
+                      src={previews[idx]}
+                      alt={file.name}
+                      className="h-full w-full object-cover transition-transform duration-150 group-hover/thumb:scale-105"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-slate-950/35 opacity-0 transition-opacity group-hover/thumb:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+                    </span>
+                  </button>
                 ) : (
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[var(--argus-border)] bg-[var(--argus-surface)] text-[var(--argus-muted)]">
                     <FileImage className="h-5 w-5" aria-hidden="true" />
@@ -326,9 +370,14 @@ export function EvidenceDropzone({
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-[var(--argus-text)]" title={file.name}>
+                  <button
+                    type="button"
+                    onClick={() => previews[idx] && setPreviewIndex(idx)}
+                    className="block max-w-full truncate text-left text-xs font-medium text-[var(--argus-text)] hover:text-indigo-600 dark:hover:text-indigo-400"
+                    title={file.name}
+                  >
                     {file.name}
-                  </p>
+                  </button>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--argus-muted)]">
                     <span>{formatEvidenceSize(file.size)}</span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -376,6 +425,88 @@ export function EvidenceDropzone({
           </div>
         </div>
       ) : null}
+
+      <AnimatePresence>
+        {previewIndex !== null && files[previewIndex] && previews[previewIndex] ? (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Image preview: ${files[previewIndex].name}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setPreviewIndex(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--argus-border)] bg-[var(--argus-surface)] shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--argus-border)] px-4 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[var(--argus-text)]">
+                    {files[previewIndex].name}
+                  </p>
+                  <p className="text-xs text-[var(--argus-muted)]">
+                    {formatEvidenceSize(files[previewIndex].size)} · Image {previewIndex + 1} of{" "}
+                    {files.length}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close image preview"
+                  onClick={() => setPreviewIndex(null)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--argus-muted)] hover:bg-[var(--argus-subtle)] hover:text-[var(--argus-text)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="relative flex min-h-[260px] flex-1 items-center justify-center bg-slate-950/90 p-4">
+                <img
+                  src={previews[previewIndex]}
+                  alt={files[previewIndex].name}
+                  className="max-h-[70vh] max-w-full rounded-lg object-contain"
+                />
+
+                {files.length > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous image"
+                      onClick={() =>
+                        setPreviewIndex((prev) =>
+                          prev === null ? 0 : (prev - 1 + files.length) % files.length,
+                        )
+                      }
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/80 text-white shadow-md hover:bg-slate-900"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next image"
+                      onClick={() =>
+                        setPreviewIndex((prev) =>
+                          prev === null ? 0 : (prev + 1) % files.length,
+                        )
+                      }
+                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/80 text-white shadow-md hover:bg-slate-900"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                ) : null}
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

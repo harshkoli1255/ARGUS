@@ -189,6 +189,7 @@ class ObservationService:
         )
 
         new_image_paths: list[tuple[Path, str, str]] = []
+        new_ingested: list[IngestedImageRecord] = []
         with self._session_factory() as session:
             obs_repo = ObservationRepository(session)
             for raw_bytes in image_payloads:
@@ -201,7 +202,7 @@ class ObservationService:
                 dup = obs_repo.find_by_hash(project_id, rec.content_hash)
                 if dup is not None:
                     rec.duplicate_of_image_id = dup.image_id
-                obs_repo.save_image_evidence(rec)
+                new_ingested.append(rec)
                 ingested.append(rec)
 
                 img_path = self._ingestion.resolve_safe_path(rec.relative_path)
@@ -364,7 +365,10 @@ class ObservationService:
         )
 
         with self._session_factory() as session:
-            ObservationRepository(session).save_observation(result)
+            obs_repo = ObservationRepository(session)
+            obs_repo.save_observation(result)
+            for rec in new_ingested:
+                obs_repo.save_image_evidence(rec)
             InspectionRepository(session).append_audit_event(
                 AuditEvent(
                     event_id=f"EVT-{uuid.uuid4().hex[:10].upper()}",
