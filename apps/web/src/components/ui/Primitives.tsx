@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type ReactNode, type SelectHTMLAttributes } from "react";
+import { animate, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -170,6 +171,30 @@ const ICON_BG_MAP: Record<PastelTone, string> = {
   neutral: "bg-slate-900 text-white dark:bg-slate-700",
 };
 
+export function AnimatedNumber({ value }: { value: number }) {
+  const prefersReduced = useReducedMotion();
+  const [display, setDisplay] = useState(value);
+  const prevRef = useRef(value);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplay(value);
+      prevRef.current = value;
+      return;
+    }
+    const start = prevRef.current;
+    prevRef.current = value;
+    const controls = animate(start, value, {
+      duration: 0.45,
+      ease: [0.23, 1, 0.32, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [value, prefersReduced]);
+
+  return <>{display}</>;
+}
+
 export function MetricTile({
   label,
   value,
@@ -184,12 +209,12 @@ export function MetricTile({
   tone?: PastelTone;
 }) {
   return (
-    <div className={`rounded-2xl border p-4 sm:p-5 ${TONE_MAP[tone]}`}>
+    <div className={`argus-card-hover rounded-2xl border p-4 sm:p-5 ${TONE_MAP[tone]}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-medium opacity-80">{label}</p>
-          <p className="font-display mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-            {value}
+          <p className="font-display mt-1.5 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">
+            {typeof value === "number" ? <AnimatedNumber value={value} /> : value}
           </p>
           {hint ? <p className="mt-1 text-xs opacity-75">{hint}</p> : null}
         </div>

@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ArgusProvider } from "./context/ArgusContext";
 import { AppShell } from "./components/layout/AppShell";
+import { ToastProvider } from "./components/ui/Toast";
 import { CommandCenterPage } from "./pages/CommandCenterPage";
 import { InvestigatorPage } from "./pages/InvestigatorPage";
 import { EvidenceExplorerPage } from "./pages/EvidenceExplorerPage";
@@ -23,8 +24,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <ArgusProvider>
-          <AppShell>
+        <ToastProvider>
+          <ArgusProvider>
+            <AppShell>
             <Routes>
               <Route path="/" element={<CommandCenterPage />} />
               <Route path="/investigate" element={<InvestigatorPage />} />
@@ -42,8 +44,9 @@ export function App() {
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-          </AppShell>
-        </ArgusProvider>
+            </AppShell>
+          </ArgusProvider>
+        </ToastProvider>
       </BrowserRouter>
     </MotionConfig>
   );

@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const SCREENSHOT_DIR = path.resolve(__dirname, "../../../docs/screenshots/drag-drop-upload");
+const SCREENSHOT_DIR = path.resolve(__dirname, "../../../docs/screenshots/phase8");
 const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:3000";
 
 const TINY_PNG_BASE64 =
@@ -69,12 +69,13 @@ test.describe("Drag-and-Drop Evidence Upload", () => {
     });
     await expect(dropzone).toHaveAttribute("data-drag-active", "false");
 
-    // 3. Drop mixed valid (PNG + WebP) + invalid (PDF) -> valid retained, error shown for PDF
+    // 3. Drop mixed valid (PNG + WebP) + invalid (PDF + HEIC) -> valid retained, HEIC tip shown
     const pngBytes = Array.from(Buffer.from(TINY_PNG_BASE64, "base64"));
     await dispatchFileDrop(page, '[data-testid="evidence-dropzone"]', [
       { name: "chiller-nameplate.png", mimeType: "image/png", bytes: pngBytes },
       { name: "panel-view.webp", mimeType: "image/webp", bytes: pngBytes },
       { name: "manual.pdf", mimeType: "application/pdf", bytes: [37, 80, 68, 70] },
+      { name: "iphone_photo.heic", mimeType: "image/heic", bytes: [0, 0, 0, 24] },
     ]);
 
     const attachedList = page.getByTestId("attached-evidence-list");
@@ -84,6 +85,9 @@ test.describe("Drag-and-Drop Evidence Upload", () => {
     await expect(attachedList).toContainText("panel-view.webp");
     await expect(attachedList).toContainText("Ready");
     await expect(page.getByText('"manual.pdf" is not supported.')).toBeVisible();
+    await expect(page.getByText(/Most Compatible \(JPEG\)/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Upload Photos" })).toBeVisible();
+    await expect(page.getByLabel("Retake chiller-nameplate.png")).toBeVisible();
 
     // 4. Reject oversized (>10 MB) file via DataTransfer
     await page.evaluate(() => {
@@ -117,14 +121,18 @@ test.describe("Drag-and-Drop Evidence Upload", () => {
     await page.waitForTimeout(200);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "dropzone-dark.png"), fullPage: false });
 
-    // 9. Mobile viewport (390x844) + zero horizontal overflow
+    // 9. Multi-viewport responsive check (320, 375, 390, 768, 1024, 1440, 1920)
     await page.getByRole("button", { name: "Light theme", exact: true }).click();
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(100);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(hasOverflow).toBe(false);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(200);
-    const hasHorizontalOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth + 1,
-    );
-    expect(hasHorizontalOverflow).toBe(false);
+    await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "dropzone-mobile.png"), fullPage: false });
   });
 });

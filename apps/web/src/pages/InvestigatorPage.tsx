@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Copy,
+  Download,
   FlaskConical,
   Loader2,
   Play,
@@ -20,10 +22,12 @@ import {
   validateAndMergeEvidenceFiles,
 } from "../components/investigator/EvidenceDropzone";
 import { useArgus } from "../context/ArgusContext";
+import { useToast } from "../components/ui/Toast";
 import type {
   AgentRunRecord,
   CounterfactualResult,
   InspectionResult,
+  PerceptionResult,
 } from "../types/argus";
 import {
   NonClearanceBanner,
@@ -41,9 +45,26 @@ const STEPS = [
   { id: "results", title: "Results", subtitle: "Findings & actions" },
 ];
 
+const PIPELINE_STAGES = [
+  "Stripping EXIF & checking image quality",
+  "Extracting OCR text & QR zone markers",
+  "Resolving project submittals & schedules",
+  "Running Gemini grounded verification",
+];
+
+function formatFixtureChipLabel(filename: string): string {
+  return filename
+    .replace(/\.[a-z0-9]+$/i, "")
+    .replace(/^fixture[_-]?/i, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function InvestigatorPage() {
   const { id: routeInspectionId } = useParams<{ id?: string }>();
   const { selectedProjectId, inspections, refreshProjectData } = useArgus();
+  const { notify } = useToast();
+  const [pipelineStage, setPipelineStage] = useState(0);
   const [fixtures, setFixtures] = useState<string[]>([]);
   const [selectedFixture, setSelectedFixture] = useState("");
   const [intent, setIntent] = useState("INSTALLATION_CHECK");
@@ -55,12 +76,16 @@ export function InvestigatorPage() {
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [running, setRunning] = useState(false);
+  const submittingRef = useRef(false);
+  const [lastResumeRunId, setLastResumeRunId] = useState<string | undefined>(undefined);
+  const [lastObservation, setLastObservation] = useState<PerceptionResult | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [activeRun, setActiveRun] = useState<AgentRunRecord | null>(null);
   const [activeInspection, setActiveInspection] = useState<InspectionResult | null>(null);
   const [cfLocation, setCfLocation] = useState("");
   const [cfResult, setCfResult] = useState<CounterfactualResult | null>(null);
   const [showCounterfactual, setShowCounterfactual] = useState(false);
+  const [showScopeOptions, setShowScopeOptions] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
@@ -107,27 +132,84 @@ export function InvestigatorPage() {
     setErr(null);
   };
 
+  const handleReplaceFile = (index: number, replacement: File) => {
+    const check = validateAndMergeEvidenceFiles([], [replacement]);
+    if (check.errors.length > 0 || check.nextFiles.length === 0) {
+      setErr(check.errors.join(" "));
+      return;
+    }
+    setFiles((prev) => prev.map((f, idx) => (idx === index ? check.nextFiles[0] : f)));
+    setErr(null);
+  };
+
   const handleClearFiles = () => {
     setFiles([]);
     setErr(null);
   };
 
-  const handleLoadFixture = async () => {
-    if (!selectedProjectId || !selectedFixture) return;
+  useEffect(() => {
+    if (!running) {
+      setPipelineStage(0);
+      return;
+    }
+    setPipelineStage(0);
+    const id = window.setInterval(() => {
+      setPipelineStage((prev) => (prev < PIPELINE_STAGES.length - 1 ? prev + 1 : prev));
+    }, 1100);
+    return () => window.clearInterval(id);
+  }, [running]);
+
+  const handleLoadFixture = async (fixtureName?: string) => {
+    const target = fixtureName ?? selectedFixture;
+    if (!selectedProjectId || !target) return;
+    setSelectedFixture(target);
     setErr(null);
     try {
-      const file = await argusApi.fetchFixtureImageAsFile(selectedProjectId, selectedFixture);
+      const file = await argusApi.fetchFixtureImageAsFile(selectedProjectId, target);
       addFiles([file]);
+      notify("Fixture attached", { description: target, tone: "info" });
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Failed to load fixture image");
     }
   };
 
+  const handleCopyJson = async () => {
+    if (!activeInspection) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(activeInspection, null, 2));
+      notify("Structured JSON copied", {
+        description: `${activeInspection.inspection_id} copied to clipboard`,
+      });
+    } catch {
+      notify("Clipboard unavailable", {
+        description: "Use Download JSON to save the inspection output.",
+        tone: "error",
+      });
+    }
+  };
+
+  const handleDownloadJson = () => {
+    if (!activeInspection) return;
+    const blob = new Blob([JSON.stringify(activeInspection, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeInspection.inspection_id}_v${activeInspection.result_version}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify("JSON report downloaded", { description: a.download });
+  };
+
   const handleRunInvestigation = async (resumeRunId?: string) => {
+    if (submittingRef.current) return;
     if (!selectedProjectId || files.length === 0) {
       setErr("Attach at least one equipment photograph (JPEG, PNG, or WebP).");
       return;
     }
+    submittingRef.current = true;
+    setLastResumeRunId(resumeRunId);
     setRunning(true);
     setActiveStep(2);
     setErr(null);
@@ -138,6 +220,7 @@ export function InvestigatorPage() {
         assetTagHint,
         notes: objective,
       });
+      setLastObservation(obs);
 
       const run = resumeRunId
         ? await argusApi.resumeAgentRun(selectedProjectId, resumeRunId, {
@@ -161,6 +244,7 @@ export function InvestigatorPage() {
       setErr(e instanceof Error ? e.message : "Investigation failed");
       setActiveStep(1);
     } finally {
+      submittingRef.current = false;
       setRunning(false);
     }
   };
@@ -184,86 +268,19 @@ export function InvestigatorPage() {
       />
 
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Left: Guided Scope & Evidence Input */}
+        {/* Left: Photo-First Evidence Upload & Optional Scope */}
         <SurfaceCard
-          title="Site Check Setup"
-          subtitle="Define scope, attach equipment photos, and run verification"
+          title="Site Check"
+          subtitle="Attach an equipment photo or sample, then run verification"
           className="lg:col-span-5"
         >
           <div className="space-y-4 text-xs">
-            <div className="rounded-xl border border-indigo-200/70 bg-indigo-50/70 p-3 text-indigo-950 dark:border-indigo-800/50 dark:bg-indigo-950/30 dark:text-indigo-200">
-              Equipment-only photos (max 10 MB, JPEG/PNG/WebP). EXIF &amp; GPS metadata are stripped
-              automatically on upload.
-            </div>
-
-            <div>
-              <label htmlFor="insp-intent" className="block font-medium text-[var(--argus-text)]">
-                Inspection Type
-              </label>
-              <SelectField
-                id="insp-intent"
-                value={intent}
-                onChange={(e) => setIntent(e.target.value)}
-                containerClassName="mt-1.5"
-                className="h-10"
-              >
-                <option value="INSTALLATION_CHECK">Installation Verification</option>
-                <option value="DELIVERY_RECEIVING">Delivery &amp; Receiving</option>
-                <option value="STORAGE_CHECK">Storage Check</option>
-                <option value="GENERAL_OBSERVATION">General Observation</option>
-              </SelectField>
-            </div>
-
-            <div>
-              <label
-                htmlFor="insp-objective"
-                className="block font-medium text-[var(--argus-text)]"
-              >
-                Objective
-              </label>
-              <input
-                id="insp-objective"
-                type="text"
-                value={objective}
-                onChange={(e) => setObjective(e.target.value)}
-                className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label htmlFor="loc-marker" className="block font-medium text-[var(--argus-text)]">
-                  Zone QR Marker (optional)
-                </label>
-                <input
-                  id="loc-marker"
-                  type="text"
-                  value={locationMarker}
-                  onChange={(e) => setLocationMarker(e.target.value)}
-                  placeholder="e.g., QR-APEX-F4-PRB"
-                  className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 font-mono text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="tag-hint" className="block font-medium text-[var(--argus-text)]">
-                  Equipment Tag (optional)
-                </label>
-                <input
-                  id="tag-hint"
-                  type="text"
-                  value={assetTagHint}
-                  onChange={(e) => setAssetTagHint(e.target.value)}
-                  placeholder="e.g., APEX-CH-401"
-                  className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 font-mono text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Drag-and-Drop Evidence Upload & Previews */}
+            {/* Drag-and-Drop Evidence Upload & Previews FIRST */}
             <EvidenceDropzone
               files={files}
               previews={previews}
               onAddFiles={addFiles}
+              onReplaceFile={handleReplaceFile}
               onRemoveFile={handleRemoveFile}
               onClearFiles={handleClearFiles}
               disabled={running}
@@ -278,7 +295,23 @@ export function InvestigatorPage() {
                 >
                   Demo Site Fixtures
                 </label>
-                <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <p className="mt-0.5 text-[11px] text-[var(--argus-muted)]">
+                  Click any sample below to attach it in one click, then press Start Investigation.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {fixtures.slice(0, 4).map((fx) => (
+                    <button
+                      key={fx}
+                      type="button"
+                      disabled={running}
+                      onClick={() => void handleLoadFixture(fx)}
+                      className="argus-press rounded-lg border border-[var(--argus-border)] bg-[var(--argus-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--argus-text)] hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-50 dark:hover:text-indigo-300"
+                    >
+                      + {formatFixtureChipLabel(fx)}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
                   <SelectField
                     id="fixture-select"
                     value={selectedFixture}
@@ -305,9 +338,129 @@ export function InvestigatorPage() {
               </div>
             ) : null}
 
+            {/* Collapsible Optional Scope & Hints */}
+            <div className="rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)]">
+              <button
+                type="button"
+                onClick={() => setShowScopeOptions((prev) => !prev)}
+                className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left"
+              >
+                <div className="min-w-0">
+                  <div className="font-semibold text-[var(--argus-text)]">
+                    Inspection Scope &amp; Manual Hints
+                  </div>
+                  <div className="truncate text-[11px] text-[var(--argus-muted)]">
+                    {humanizeStatus(intent)} · {locationMarker || "Auto QR"} ·{" "}
+                    {assetTagHint || "Auto Tag"}
+                  </div>
+                </div>
+                {showScopeOptions ? (
+                  <ChevronUp className="h-4 w-4 shrink-0 text-[var(--argus-muted)]" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 shrink-0 text-[var(--argus-muted)]" />
+                )}
+              </button>
+
+              {showScopeOptions ? (
+                <div className="space-y-3 border-t border-[var(--argus-border)] p-3.5">
+                  <div>
+                    <label
+                      htmlFor="insp-intent"
+                      className="block font-medium text-[var(--argus-text)]"
+                    >
+                      Inspection Type
+                    </label>
+                    <SelectField
+                      id="insp-intent"
+                      value={intent}
+                      onChange={(e) => setIntent(e.target.value)}
+                      containerClassName="mt-1.5"
+                      className="h-10"
+                    >
+                      <option value="INSTALLATION_CHECK">Installation Verification</option>
+                      <option value="DELIVERY_RECEIVING">Delivery &amp; Receiving</option>
+                      <option value="STORAGE_CHECK">Storage Check</option>
+                      <option value="GENERAL_OBSERVATION">General Observation</option>
+                    </SelectField>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="insp-objective"
+                      className="block font-medium text-[var(--argus-text)]"
+                    >
+                      Objective
+                    </label>
+                    <input
+                      id="insp-objective"
+                      type="text"
+                      value={objective}
+                      onChange={(e) => setObjective(e.target.value)}
+                      className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="loc-marker"
+                        className="block font-medium text-[var(--argus-text)]"
+                      >
+                        Zone QR Marker (optional)
+                      </label>
+                      <input
+                        id="loc-marker"
+                        type="text"
+                        value={locationMarker}
+                        onChange={(e) => setLocationMarker(e.target.value)}
+                        placeholder="e.g., QR-APEX-F4-PRB"
+                        className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 font-mono text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
+                      />
+                      <p className="mt-1 text-[11px] text-[var(--argus-muted)]">
+                        Auto-detected from QR codes in the photo if blank.
+                      </p>
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="tag-hint"
+                        className="block font-medium text-[var(--argus-text)]"
+                      >
+                        Equipment Tag (optional)
+                      </label>
+                      <input
+                        id="tag-hint"
+                        type="text"
+                        value={assetTagHint}
+                        onChange={(e) => setAssetTagHint(e.target.value)}
+                        placeholder="e.g., APEX-CH-401"
+                        className="mt-1.5 h-10 w-full rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 font-mono text-xs text-[var(--argus-text)] focus:border-indigo-500 focus:outline-none"
+                      />
+                      <p className="mt-1 text-[11px] text-[var(--argus-muted)]">
+                        Auto-read from nameplates &amp; model numbers if blank.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="text-[11px] text-[var(--argus-muted)]">
+              Equipment-only photos (max 10 MB, JPEG/PNG/WebP). EXIF &amp; GPS metadata are stripped
+              automatically on upload.
+            </div>
+
             {err ? (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200">
-                {err}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200">
+                <span className="min-w-0 flex-1">{err}</span>
+                {files.length > 0 && !running ? (
+                  <button
+                    type="button"
+                    onClick={() => void handleRunInvestigation(lastResumeRunId)}
+                    className="argus-press shrink-0 rounded-lg border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-700 dark:bg-rose-900/40 dark:text-rose-200"
+                  >
+                    Retry
+                  </button>
+                ) : null}
               </div>
             ) : null}
 
@@ -354,17 +507,49 @@ export function InvestigatorPage() {
           className="lg:col-span-7"
         >
           {running ? (
-            <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 text-center text-xs">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300">
-                <Sparkles className="h-6 w-6 animate-pulse" />
+            <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 px-4 text-center text-xs">
+              <motion.div
+                animate={{ scale: [1, 1.06, 1] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300"
+              >
+                <Sparkles className="h-6 w-6" />
+              </motion.div>
+              <div>
+                <p className="text-sm font-semibold text-[var(--argus-text)]">
+                  Running ARGUS Verification Pipeline
+                </p>
+                <p className="mt-1 max-w-sm text-[var(--argus-muted)]">
+                  {PIPELINE_STAGES[pipelineStage]}...
+                </p>
               </div>
-              <p className="text-sm font-semibold text-[var(--argus-text)]">
-                Running ARGUS Verification Pipeline
-              </p>
-              <p className="max-w-sm text-[var(--argus-muted)]">
-                Extracting equipment tags &amp; QR markers, resolving project submittals, and
-                checking schedule dependencies...
-              </p>
+              <div className="w-full max-w-sm space-y-2 text-left">
+                {PIPELINE_STAGES.map((stage, idx) => {
+                  const done = idx < pipelineStage;
+                  const active = idx === pipelineStage;
+                  return (
+                    <div
+                      key={stage}
+                      className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors ${
+                        active
+                          ? "border-indigo-300 bg-indigo-50/70 text-indigo-950 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-100"
+                          : done
+                            ? "border-emerald-200 bg-emerald-50/50 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-200"
+                            : "border-[var(--argus-border)] bg-[var(--argus-subtle)]/40 text-[var(--argus-muted)] opacity-60"
+                      }`}
+                    >
+                      {done ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      ) : active ? (
+                        <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-indigo-600 dark:text-indigo-400" />
+                      ) : (
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-current opacity-50" />
+                      )}
+                      <span className="truncate font-medium">{stage}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           ) : !activeInspection ? (
             <div className="flex min-h-[320px] flex-col items-center justify-center text-center text-xs text-[var(--argus-muted)]">
@@ -401,10 +586,28 @@ export function InvestigatorPage() {
                     v{activeInspection.result_version}
                   </span>
                 </div>
-                <span className="text-[11px] text-[var(--argus-muted)]">
-                  Heuristic score: {activeInspection.confidence_assessment.heuristic_score}{" "}
-                  (uncalibrated)
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] text-[var(--argus-muted)]">
+                    Heuristic score: {activeInspection.confidence_assessment.heuristic_score}{" "}
+                    (uncalibrated)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyJson()}
+                    className="argus-press inline-flex items-center gap-1 rounded-lg border border-[var(--argus-border)] bg-[var(--argus-surface)] px-2 py-1 text-[11px] font-medium text-[var(--argus-text)] hover:bg-[var(--argus-subtle)]"
+                  >
+                    <Copy className="h-3 w-3" />
+                    Copy JSON
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadJson}
+                    className="argus-press inline-flex items-center gap-1 rounded-lg border border-[var(--argus-border)] bg-[var(--argus-surface)] px-2 py-1 text-[11px] font-medium text-[var(--argus-text)] hover:bg-[var(--argus-subtle)]"
+                  >
+                    <Download className="h-3 w-3" />
+                    Export
+                  </button>
+                </div>
               </div>
 
               <NonClearanceBanner
@@ -440,6 +643,29 @@ export function InvestigatorPage() {
                       {activeInspection.explanation.why_it_matters}
                     </p>
                   </div>
+                </div>
+              ) : null}
+
+              {lastObservation?.quality_reports?.some(
+                (q) => q.limitations.length > 0 || q.suggested_actions.length > 0,
+              ) ? (
+                <div
+                  data-testid="photo-quality-guidance"
+                  className="rounded-xl border border-amber-200 bg-amber-50/75 p-3.5 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100"
+                >
+                  <div className="font-semibold">Photo Quality &amp; Capture Guidance</div>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11px] opacity-90">
+                    {Array.from(
+                      new Set(
+                        lastObservation.quality_reports.flatMap((q) => [
+                          ...q.limitations,
+                          ...q.suggested_actions,
+                        ]),
+                      ),
+                    ).map((tip) => (
+                      <li key={tip}>{tip}</li>
+                    ))}
+                  </ul>
                 </div>
               ) : null}
 

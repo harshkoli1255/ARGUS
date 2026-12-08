@@ -51,7 +51,7 @@ def readiness(request: Request) -> dict:
     overall = "ready" if (db_ok and len(projects) > 0) else "degraded"
     return {
         "status": overall,
-        "database": {"connected": db_ok},
+        "database": {"connected": db_ok, "dialect": engine.dialect.name},
         "context_provider": {
             "name": context_service.provider_name,
             "projects_loaded": len(projects),

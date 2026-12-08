@@ -19,6 +19,7 @@ class QualityThresholds:
     blur_laplacian_var_min: float = 45.0
     dark_brightness_max: float = 55.0
     overexposed_brightness_min: float = 230.0
+    glare_clipped_ratio_min: float = 0.05
     low_contrast_std_max: float = 22.0
 
 
@@ -52,6 +53,7 @@ def assess_image_quality(
     lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
     mean_brightness = float(np.mean(gray))
     contrast_std = float(np.std(gray))
+    clipped_ratio = float(np.mean(gray >= 250))
 
     # Scale blur threshold gently for low-res thumbnails to avoid false positives
     res_factor = min(1.0, (width * height) / float(640 * 480))
@@ -59,7 +61,10 @@ def assess_image_quality(
 
     is_blurry = lap_var < effective_blur_min
     is_too_dark = mean_brightness < thresholds.dark_brightness_max
-    is_overexposed = mean_brightness > thresholds.overexposed_brightness_min
+    is_overexposed = (
+        mean_brightness > thresholds.overexposed_brightness_min
+        or clipped_ratio >= thresholds.glare_clipped_ratio_min
+    )
     low_res = width < thresholds.min_width or height < thresholds.min_height
     low_contrast = contrast_std < thresholds.low_contrast_std_max
 
@@ -68,18 +73,24 @@ def assess_image_quality(
 
     if low_res:
         limitations.append(f"Low resolution ({width}x{height}).")
-        actions.append("Move closer to the nameplate or capture at higher camera resolution.")
+        actions.append("Move closer to the equipment nameplate or capture at higher camera resolution.")
     if is_blurry:
         limitations.append(f"Potential motion/focus blur (Laplacian variance={lap_var:.1f}).")
-        actions.append("Hold camera steady and refocus on the equipment nameplate.")
+        actions.append("Hold the camera steady and refocus on the equipment nameplate.")
     if is_too_dark:
         limitations.append(f"Low illumination (mean brightness={mean_brightness:.1f}/255).")
         actions.append("Photograph the equipment label in better lighting or use a flashlight.")
     if is_overexposed:
-        limitations.append(f"Overexposed highlights (mean brightness={mean_brightness:.1f}/255).")
-        actions.append("Avoid direct glare on metallic nameplates.")
+        if mean_brightness > thresholds.overexposed_brightness_min:
+            limitations.append(f"Overexposed highlights (mean brightness={mean_brightness:.1f}/255).")
+        else:
+            limitations.append(
+                f"Localized glare / clipped highlights ({clipped_ratio * 100:.1f}% pixels >= 250)."
+            )
+        actions.append("Avoid reflections or glare on metallic nameplates by angling the camera slightly.")
     if low_contrast and not is_too_dark and not is_overexposed:
         limitations.append(f"Low contrast (std={contrast_std:.1f}).")
+        actions.append("Capture another evidence angle with even lighting across the nameplate.")
 
     # Create a non-generative contrast-enhanced derived image if lighting/contrast is degraded
     derived_rel: str | None = None

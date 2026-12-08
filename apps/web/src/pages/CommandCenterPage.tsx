@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowRight,
@@ -56,6 +58,8 @@ function EquipmentDonutChart({
   categories: [string, number][];
   total: number;
 }) {
+  const [hoveredCat, setHoveredCat] = useState<string | null>(null);
+
   if (categories.length === 0 || total === 0) {
     return <p className="text-xs text-[var(--argus-muted)]">No equipment records loaded.</p>;
   }
@@ -65,6 +69,10 @@ function EquipmentDonutChart({
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   let cumulative = 0;
+
+  const activeEntry = hoveredCat
+    ? categories.find(([cat]) => cat === hoveredCat) ?? null
+    : null;
 
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
@@ -89,6 +97,7 @@ function EquipmentDonutChart({
             const dash = fraction * circumference;
             const offset = -cumulative * circumference;
             cumulative += fraction;
+            const isDimmed = hoveredCat !== null && hoveredCat !== cat;
             return (
               <circle
                 key={cat}
@@ -97,33 +106,54 @@ function EquipmentDonutChart({
                 r={radius}
                 fill="none"
                 stroke={CHART_COLORS[idx % CHART_COLORS.length]}
-                strokeWidth={strokeWidth}
+                strokeWidth={hoveredCat === cat ? strokeWidth + 3 : strokeWidth}
                 strokeDasharray={`${Math.max(dash - 1.5, 0)} ${circumference}`}
                 strokeDashoffset={offset}
                 transform={`rotate(-90 ${size / 2} ${size / 2})`}
+                onMouseEnter={() => setHoveredCat(cat)}
+                onMouseLeave={() => setHoveredCat(null)}
+                style={{
+                  opacity: isDimmed ? 0.35 : 1,
+                  transition: "opacity 160ms ease, stroke-width 160ms ease",
+                  cursor: "pointer",
+                }}
               />
             );
           })}
         </svg>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-display text-2xl font-bold text-[var(--argus-text)]">{total}</span>
-          <span className="text-[11px] text-[var(--argus-muted)]">Assets</span>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+          <span className="font-display text-2xl font-bold text-[var(--argus-text)]">
+            {activeEntry ? activeEntry[1] : total}
+          </span>
+          <span className="max-w-[76px] truncate text-[11px] text-[var(--argus-muted)]">
+            {activeEntry ? activeEntry[0] : "Assets"}
+          </span>
         </div>
       </div>
 
-      <div className="grid w-full grid-cols-1 gap-1.5 text-xs">
-        {categories.map(([cat, count], idx) => (
-          <div key={cat} className="flex items-center justify-between gap-2 py-0.5">
-            <span className="flex min-w-0 items-center gap-2">
-              <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
-              />
-              <span className="truncate text-[var(--argus-text)]">{cat}</span>
-            </span>
-            <span className="shrink-0 font-semibold text-[var(--argus-muted)]">{count}</span>
-          </div>
-        ))}
+      <div className="grid w-full grid-cols-1 gap-1 text-xs">
+        {categories.map(([cat, count], idx) => {
+          const isActive = hoveredCat === cat;
+          return (
+            <div
+              key={cat}
+              onMouseEnter={() => setHoveredCat(cat)}
+              onMouseLeave={() => setHoveredCat(null)}
+              className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1 transition-colors ${
+                isActive ? "bg-[var(--argus-subtle)]" : ""
+              }`}
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
+                />
+                <span className="truncate text-[var(--argus-text)]">{cat}</span>
+              </span>
+              <span className="shrink-0 font-semibold text-[var(--argus-muted)]">{count}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -156,6 +186,21 @@ function summarizeInspectionHuman(insp: InspectionResult): string {
 
 export function CommandCenterPage() {
   const { context, inspections, agentRuns, reviewQueue, readiness, selectedProjectId } = useArgus();
+  const [showGuide, setShowGuide] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("argus-hide-quickstart") !== "true";
+    } catch {
+      return true;
+    }
+  });
+  const dismissGuide = () => {
+    setShowGuide(false);
+    try {
+      window.localStorage.setItem("argus-hide-quickstart", "true");
+    } catch {
+      // ignore storage errors
+    }
+  };
   const runTimeByInsp = new Map(
     agentRuns.filter((r) => r.inspection_id).map((r) => [r.inspection_id!, r.updated_at]),
   );
@@ -191,12 +236,12 @@ export function CommandCenterPage() {
             <ConstructionIllustration />
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                  {selectedProjectId || "No Project"} · Synthetic
+                <span className="rounded-md border border-indigo-200/80 bg-indigo-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  {selectedProjectId || "No Project"}
                 </span>
                 <span className="text-xs text-[var(--argus-muted)]">
                   {readiness?.model_provider?.configured
-                    ? `AI Reasoning: ${readiness.model_provider.model_name}`
+                    ? `AI Reasoning (${readiness.model_provider.model_name})`
                     : "Local OCR & QR Verification"}
                 </span>
               </div>
@@ -229,45 +274,142 @@ export function CommandCenterPage() {
         </div>
       </section>
 
+      {/* 3-Step Quick Guide for First-Time Users & Judges */}
+      {showGuide ? (
+        <section className="argus-card rounded-2xl p-4 sm:p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold text-[var(--argus-text)]">
+                How ARGUS Works in 3 Steps
+              </h3>
+              <p className="text-xs text-[var(--argus-muted)]">
+                Verify physical site equipment against digital project records in seconds
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={dismissGuide}
+              className="rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--argus-muted)] hover:bg-[var(--argus-subtle)] hover:text-[var(--argus-text)]"
+            >
+              Hide guide
+            </button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Link
+              to="/investigate"
+              className="argus-card-hover flex items-start gap-3 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-subtle)]/50 p-3.5"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                1
+              </span>
+              <div>
+                <div className="text-xs font-semibold text-[var(--argus-text)]">
+                  Upload Photo or Sample
+                </div>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--argus-muted)]">
+                  Drop an equipment nameplate photo or click a sample fixture in Investigate.
+                </p>
+              </div>
+            </Link>
+            <Link
+              to="/site-intelligence"
+              className="argus-card-hover flex items-start gap-3 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-subtle)]/50 p-3.5"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                2
+              </span>
+              <div>
+                <div className="text-xs font-semibold text-[var(--argus-text)]">
+                  Check Records &amp; Site Map
+                </div>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--argus-muted)]">
+                  ARGUS extracts tags &amp; QR markers, then verifies submittals, zones, and schedules.
+                </p>
+              </div>
+            </Link>
+            <Link
+              to="/review"
+              className="argus-card-hover flex items-start gap-3 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-subtle)]/50 p-3.5"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                3
+              </span>
+              <div>
+                <div className="text-xs font-semibold text-[var(--argus-text)]">
+                  Review &amp; Take Action
+                </div>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--argus-muted)]">
+                  Inspect flagged mismatches or request clearer photos — engineers always stay in control.
+                </p>
+              </div>
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
       {/* Interactive Pastel KPI Row */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link to="/equipment" className="block transition-transform duration-150 hover:-translate-y-0.5">
-          <MetricTile
-            tone="indigo"
-            label="Equipment Tracked"
-            value={totalAssets}
-            hint={`${context?.locations.length ?? 0} installation zones`}
-            icon={<Layers className="h-5 w-5" />}
-          />
-        </Link>
-        <Link to="/investigate" className="block transition-transform duration-150 hover:-translate-y-0.5">
-          <MetricTile
-            tone="emerald"
-            label="Verified Against Records"
-            value={verifiedCount}
-            hint={`Across ${inspections.length} inspection(s)`}
-            icon={<CheckCircle2 className="h-5 w-5" />}
-          />
-        </Link>
-        <Link to="/review" className="block transition-transform duration-150 hover:-translate-y-0.5">
-          <MetricTile
-            tone="amber"
-            label="Pending Human Review"
-            value={openReviewCount}
-            hint="Open & acknowledged items"
-            icon={<ShieldAlert className="h-5 w-5" />}
-          />
-        </Link>
-        <Link to="/findings" className="block transition-transform duration-150 hover:-translate-y-0.5">
-          <MetricTile
-            tone="rose"
-            label="Recorded Findings"
-            value={totalFindings}
-            hint="Across all inspections"
-            icon={<AlertTriangle className="h-5 w-5" />}
-          />
-        </Link>
-      </div>
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={{
+          hidden: {},
+          show: { transition: { staggerChildren: 0.04 } },
+        }}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {[
+          {
+            to: "/equipment",
+            tone: "indigo" as const,
+            label: "Equipment Tracked",
+            value: totalAssets,
+            hint: `${context?.locations.length ?? 0} installation zones`,
+            icon: <Layers className="h-5 w-5" />,
+          },
+          {
+            to: "/investigate",
+            tone: "emerald" as const,
+            label: "Verified Against Records",
+            value: verifiedCount,
+            hint: `Across ${inspections.length} inspection(s)`,
+            icon: <CheckCircle2 className="h-5 w-5" />,
+          },
+          {
+            to: "/review",
+            tone: "amber" as const,
+            label: "Pending Human Review",
+            value: openReviewCount,
+            hint: "Open & acknowledged items",
+            icon: <ShieldAlert className="h-5 w-5" />,
+          },
+          {
+            to: "/findings",
+            tone: "rose" as const,
+            label: "Recorded Findings",
+            value: totalFindings,
+            hint: "Across all inspections",
+            icon: <AlertTriangle className="h-5 w-5" />,
+          },
+        ].map((kpi) => (
+          <motion.div
+            key={kpi.label}
+            variants={{
+              hidden: { opacity: 0, y: 8 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] } },
+            }}
+          >
+            <Link to={kpi.to} className="block">
+              <MetricTile
+                tone={kpi.tone}
+                label={kpi.label}
+                value={kpi.value}
+                hint={kpi.hint}
+                icon={kpi.icon}
+              />
+            </Link>
+          </motion.div>
+        ))}
+      </motion.div>
 
       {/* Main Content Grid */}
       <div className="grid gap-5 lg:grid-cols-12">

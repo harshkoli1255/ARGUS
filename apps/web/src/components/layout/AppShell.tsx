@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   BarChart3,
@@ -15,6 +16,7 @@ import {
   Plug,
   Plus,
   RefreshCw,
+  Search,
   Settings,
   ShieldAlert,
   Sparkles,
@@ -23,6 +25,7 @@ import {
 } from "lucide-react";
 import { useArgus } from "../../context/ArgusContext";
 import { BrandMark, ErrorBanner, SelectField, ThemeToggle } from "../ui/Primitives";
+import { CommandPalette } from "./CommandPalette";
 
 const PRIMARY_NAV = [
   { to: "/", label: "Overview", icon: Activity },
@@ -79,8 +82,20 @@ export function AppShell({ children }: { children: ReactNode }) {
     });
   };
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const allNav = [...PRIMARY_NAV, ...PLATFORM_NAV];
   const currentNav =
@@ -186,11 +201,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 AI Reasoning
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${geminiReady
+                className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${geminiReady
                   ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
                   : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
                   }`}
               >
+                {geminiReady ? (
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                ) : null}
                 {geminiReady ? "Gemini Live" : "Local Mode"}
               </span>
             </div>
@@ -214,25 +232,39 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Mobile Slide-Over Drawer */}
-      {mobileDrawerOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
-            onClick={() => setMobileDrawerOpen(false)}
-          />
-          <div className="relative z-10 h-full w-72 max-w-[85vw] border-r border-[var(--argus-border)] bg-[var(--argus-surface)] shadow-xl">
-            <button
-              type="button"
-              aria-label="Close navigation menu"
+      <AnimatePresence>
+        {mobileDrawerOpen ? (
+          <div className="fixed inset-0 z-50 flex lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
               onClick={() => setMobileDrawerOpen(false)}
-              className="absolute right-3 top-3.5 flex h-9 w-9 items-center justify-center rounded-lg text-[var(--argus-muted)] hover:bg-[var(--argus-subtle)]"
+            />
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+              className="relative z-10 h-full w-72 max-w-[85vw] border-r border-[var(--argus-border)] bg-[var(--argus-surface)] shadow-xl"
             >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="h-full overflow-y-auto">{sidebarContent}</div>
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="absolute right-3 top-3.5 flex h-9 w-9 items-center justify-center rounded-lg text-[var(--argus-muted)] hover:bg-[var(--argus-subtle)]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <div className="h-full overflow-y-auto">{sidebarContent}</div>
+            </motion.div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </AnimatePresence>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden pb-20 lg:pb-0">
@@ -256,6 +288,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                aria-label="Quick search"
+                onClick={() => setPaletteOpen(true)}
+                className="argus-press hidden h-9 items-center gap-2 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3 text-xs text-[var(--argus-muted)] hover:border-indigo-300 hover:text-[var(--argus-text)] md:inline-flex"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>Jump...</span>
+                <kbd className="rounded border border-[var(--argus-border)] bg-[var(--argus-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
+                  ⌘K
+                </kbd>
+              </button>
+
               <label className="sr-only" htmlFor="global-project-select">
                 Active Project
               </label>
@@ -299,7 +344,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-5 p-4 sm:p-6">
           {error ? <ErrorBanner message={error} onRetry={() => void refreshAll()} /> : null}
-          {children}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-5"
+          >
+            {children}
+          </motion.div>
         </main>
       </div>
 

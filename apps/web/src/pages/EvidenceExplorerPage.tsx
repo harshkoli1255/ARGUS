@@ -26,6 +26,7 @@ export function EvidenceExplorerPage() {
   const [resolveErr, setResolveErr] = useState<string | null>(null);
   const [showTechDetails, setShowTechDetails] = useState<boolean>(false);
   const [showAllRegistry, setShowAllRegistry] = useState<boolean>(false);
+  const [showRawResolved, setShowRawResolved] = useState<boolean>(false);
 
   const filteredObs = useMemo(() => {
     if (!obsQuery.trim()) return observations;
@@ -404,13 +405,40 @@ export function EvidenceExplorerPage() {
 
                 {resolvedRecord ? (
                   <div className="rounded-lg border border-[var(--argus-border)] bg-[var(--argus-subtle)]/50 p-3">
-                    <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-[var(--argus-text)]">
-                      <FileCheck2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                      Resolved Source Record
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 font-semibold text-[var(--argus-text)]">
+                        <FileCheck2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                        Resolved Source Record
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowRawResolved((prev) => !prev)}
+                        className="rounded border border-[var(--argus-border)] bg-[var(--argus-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--argus-muted)] hover:text-[var(--argus-text)]"
+                      >
+                        {showRawResolved ? "Formatted" : "Raw JSON"}
+                      </button>
                     </div>
-                    <pre className="max-h-52 overflow-auto font-mono text-[11px] text-[var(--argus-muted)]">
-                      {JSON.stringify(resolvedRecord, null, 2)}
-                    </pre>
+                    {showRawResolved ? (
+                      <pre className="max-h-52 overflow-auto font-mono text-[11px] text-[var(--argus-muted)]">
+                        {JSON.stringify(resolvedRecord, null, 2)}
+                      </pre>
+                    ) : (
+                      <dl className="grid gap-2 sm:grid-cols-2">
+                        {Object.entries(resolvedRecord).map(([k, v]) => (
+                          <div
+                            key={k}
+                            className="rounded-md border border-[var(--argus-border)] bg-[var(--argus-surface)] px-2.5 py-1.5"
+                          >
+                            <dt className="text-[10px] font-medium text-[var(--argus-muted)]">
+                              {humanizeStatus(k)}
+                            </dt>
+                            <dd className="mt-0.5 break-all font-mono text-[11px] text-[var(--argus-text)]">
+                              {typeof v === "object" && v !== null ? JSON.stringify(v) : String(v ?? "—")}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
                   </div>
                 ) : null}
               </div>

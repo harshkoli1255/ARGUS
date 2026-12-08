@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, CheckCircle2, FileImage, Upload, X } from "lucide-react";
+import { Camera, CheckCircle2, FileImage, RotateCcw, Upload, X } from "lucide-react";
 
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+const HEIC_MIME_TYPES = new Set(["image/heic", "image/heif"]);
+const HEIC_EXTENSIONS = new Set([".heic", ".heif"]);
 
 export const DEFAULT_MAX_FILES = 6;
 export const DEFAULT_MAX_SIZE_BYTES = 10 * 1024 * 1024;
@@ -19,7 +21,15 @@ function hasAllowedExtension(filename: string): boolean {
   return ALLOWED_EXTENSIONS.has(filename.slice(dotIdx).toLowerCase());
 }
 
-function isSupportedImageFile(file: File): boolean {
+function isHeicFile(file: File): boolean {
+  if (file.type && HEIC_MIME_TYPES.has(file.type.toLowerCase())) {
+    return true;
+  }
+  const dotIdx = file.name.lastIndexOf(".");
+  return dotIdx !== -1 && HEIC_EXTENSIONS.has(file.name.slice(dotIdx).toLowerCase());
+}
+
+export function isSupportedImageFile(file: File): boolean {
   if (file.type) {
     return ALLOWED_MIME_TYPES.has(file.type.toLowerCase());
   }
@@ -50,6 +60,12 @@ export function validateAndMergeEvidenceFiles(
   let skippedForLimit = 0;
 
   for (const file of incoming) {
+    if (isHeicFile(file)) {
+      errors.push(
+        `"${file.name}" is HEIC/HEIF. On iPhone: Settings -> Camera -> Formats -> Most Compatible (JPEG), or export as JPEG/PNG.`,
+      );
+      continue;
+    }
     if (!isSupportedImageFile(file)) {
       errors.push(`"${file.name}" is not supported. Use JPEG, PNG, or WebP images.`);
       continue;
@@ -90,6 +106,7 @@ interface EvidenceDropzoneProps {
   files: File[];
   previews: string[];
   onAddFiles: (incoming: File[]) => void;
+  onReplaceFile?: (index: number, file: File) => void;
   onRemoveFile: (index: number) => void;
   onClearFiles: () => void;
   disabled?: boolean;
@@ -103,6 +120,7 @@ export function EvidenceDropzone({
   files,
   previews,
   onAddFiles,
+  onReplaceFile,
   onRemoveFile,
   onClearFiles,
   disabled = false,
@@ -238,19 +256,9 @@ export function EvidenceDropzone({
             className="flex flex-wrap items-center justify-center gap-2 pt-1"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={openFilePicker}
-              className="argus-press inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 dark:border-indigo-700/80 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-900/60"
-            >
-              <FileImage className="h-3.5 w-3.5" aria-hidden="true" />
-              Browse Files
-            </button>
-
-            <label className="argus-press inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--argus-text)] hover:bg-[var(--argus-subtle)]">
-              <Camera className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-              Camera Capture
+            <label className="argus-press inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700/80 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-900/60">
+              <Camera className="h-4 w-4" aria-hidden="true" />
+              Take Photo
               <input
                 type="file"
                 accept="image/*"
@@ -265,6 +273,16 @@ export function EvidenceDropzone({
                 }}
               />
             </label>
+
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={openFilePicker}
+              className="argus-press inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--argus-border)] bg-[var(--argus-surface)] px-4 py-2 text-xs font-medium text-[var(--argus-text)] hover:bg-[var(--argus-subtle)] disabled:opacity-50"
+            >
+              <FileImage className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              Upload Photos
+            </button>
           </div>
 
           <p className="text-[11px] text-[var(--argus-muted)]">
@@ -320,14 +338,39 @@ export function EvidenceDropzone({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onRemoveFile(idx)}
-                  aria-label={`Remove ${file.name}`}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--argus-muted)] transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-300"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
+                <div className="flex shrink-0 items-center gap-1">
+                  {onReplaceFile ? (
+                    <label
+                      title={`Retake ${file.name}`}
+                      aria-label={`Retake ${file.name}`}
+                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--argus-muted)] transition-colors hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        disabled={disabled}
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            onReplaceFile(idx, e.target.files[0]);
+                          }
+                          e.currentTarget.value = "";
+                        }}
+                      />
+                    </label>
+                  ) : null}
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => onRemoveFile(idx)}
+                    aria-label={`Remove ${file.name}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--argus-muted)] transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 dark:hover:bg-rose-950/50 dark:hover:text-rose-300"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

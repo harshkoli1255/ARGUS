@@ -12,18 +12,28 @@ class Base(DeclarativeBase):
     """Declarative base for all SQLAlchemy ORM models."""
 
 
+def normalize_database_url(database_url: str) -> str:
+    """Normalize PostgreSQL URLs to use the psycopg3 SQLAlchemy driver."""
+    if database_url.startswith("postgres://"):
+        return "postgresql+psycopg://" + database_url.removeprefix("postgres://")
+    if database_url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + database_url.removeprefix("postgresql://")
+    return database_url
+
+
 def create_db_engine(database_url: str) -> Engine:
-    """Create a SQLAlchemy engine, ensuring SQLite parent directories exist."""
-    if database_url.startswith("sqlite:///"):
-        raw_path = database_url.removeprefix("sqlite:///")
+    """Create a SQLAlchemy engine for PostgreSQL or SQLite."""
+    normalized = normalize_database_url(database_url)
+    if normalized.startswith("sqlite:///"):
+        raw_path = normalized.removeprefix("sqlite:///")
         if raw_path != ":memory:":
             Path(raw_path).parent.mkdir(parents=True, exist_ok=True)
         return create_engine(
-            database_url,
+            normalized,
             connect_args={"check_same_thread": False},
             future=True,
         )
-    return create_engine(database_url, future=True)
+    return create_engine(normalized, pool_pre_ping=True, future=True)
 
 
 def init_db(engine: Engine) -> None:

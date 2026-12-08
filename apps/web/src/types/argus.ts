@@ -1,6 +1,6 @@
 export interface ReadinessResponse {
   status: string;
-  database: { connected: boolean };
+  database: { connected: boolean; dialect?: string };
   context_provider: { name: string; projects_loaded: number };
   perception_capabilities?: {
     local_ocr: { available: boolean; provider: string };

@@ -1,4 +1,20 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: argus
+      POSTGRES_PASSWORD: argus
+      POSTGRES_DB: argus
+    ports:
+      - "5432:5432"
+    volumes:
+      - argus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U argus -d argus"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   backend:
     build:
       context: .
@@ -9,10 +25,13 @@ services:
       - .env.example
     environment:
       ARGUS_PROJECT_DATA_DIR: /app/data/sample_projects
-      ARGUS_DATABASE_URL: sqlite:////app/runtime/argus.db
+      ARGUS_DATABASE_URL: postgresql+psycopg://argus:argus@postgres:5432/argus
       ARGUS_EVIDENCE_STORAGE_DIR: /app/runtime/evidence
       ARGUS_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - argus_runtime:/app/runtime
 
@@ -27,3 +46,4 @@ services:
 
 volumes:
   argus_runtime:
+  argus_pgdata:
